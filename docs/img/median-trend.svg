@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" role="img" aria-label="Median state: long-term debt as a share of GDP, FY2012-2024">
+<style>
+  svg { --bg:#fcfcfb; --ink:#0b0b0b; --ink2:#52514e; --muted:#6f6e69; --grid:#e1e0d9; --axis:#c3c2b7;
+        --s1:#2a78d6; --neutral:#a3a29c; }
+  @media (prefers-color-scheme: dark) {
+    svg { --bg:#1a1a19; --ink:#f0efec; --ink2:#c3c2b7; --muted:#9a9890; --grid:#2c2c2a; --axis:#45453f;
+          --s1:#3987e5; --neutral:#6f6e69; }
+  }
+  text { font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif; fill: var(--ink2); }
+  .title { font-size: 15px; font-weight: 600; fill: var(--ink); }
+  .sub, .tick { font-size: 11px; fill: var(--muted); }
+  .lab { font-size: 11.5px; }
+  .grid { stroke: var(--grid); stroke-width: 1; }
+  .axis { stroke: var(--axis); stroke-width: 1; }
+</style>
+<rect width="760" height="300" rx="8" fill="var(--bg)"/>
+<text class="title" x="20" y="28">Median state: long-term debt as a share of GDP, FY2012-2024</text>
+<text class="sub" x="20" y="46">50 states (DC excluded). Compare years within each side of the FY2022 break, never across it.</text>
+<line class="axis" x1="56" x2="690" y1="260.0" y2="260.0"/>
+<text class="tick" x="48" y="264.0" text-anchor="end">0%</text>
+<line class="grid" x1="56" x2="690" y1="201.3" y2="201.3"/>
+<text class="tick" x="48" y="205.3" text-anchor="end">2%</text>
+<line class="grid" x1="56" x2="690" y1="142.7" y2="142.7"/>
+<text class="tick" x="48" y="146.7" text-anchor="end">4%</text>
+<line class="grid" x1="56" x2="690" y1="84.0" y2="84.0"/>
+<text class="tick" x="48" y="88.0" text-anchor="end">6%</text>
+<text class="tick" x="56.0" y="284" text-anchor="middle">2012</text>
+<text class="tick" x="108.8" y="284" text-anchor="middle">2013</text>
+<text class="tick" x="161.7" y="284" text-anchor="middle">2014</text>
+<text class="tick" x="214.5" y="284" text-anchor="middle">2015</text>
+<text class="tick" x="267.3" y="284" text-anchor="middle">2016</text>
+<text class="tick" x="320.2" y="284" text-anchor="middle">2017</text>
+<text class="tick" x="373.0" y="284" text-anchor="middle">2018</text>
+<text class="tick" x="425.8" y="284" text-anchor="middle">2019</text>
+<text class="tick" x="478.7" y="284" text-anchor="middle">2020</text>
+<text class="tick" x="531.5" y="284" text-anchor="middle">2021</text>
+<text class="tick" x="584.3" y="284" text-anchor="middle">2022</text>
+<text class="tick" x="637.2" y="284" text-anchor="middle">2023</text>
+<text class="tick" x="690.0" y="284" text-anchor="middle">2024</text>
+<line class="axis" x1="557.9" x2="557.9" y1="76" y2="260"/>
+<text class="lab" x="557.9" y="70" text-anchor="middle">Census redefined debt (FY2022)</text>
+<polyline points="56.0,129.3 108.8,130.5 161.7,135.5 214.5,137.2 267.3,136.9 320.2,133.3 373.0,135.2 425.8,144.6 478.7,150.4 531.5,148.2" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="56.0" cy="129.3" r="4" fill="var(--s1)" stroke="var(--bg)" stroke-width="2"/>
+<text class="lab" x="56.0" y="119.3" text-anchor="middle">4.46%</text>
+<circle cx="531.5" cy="148.2" r="4" fill="var(--s1)" stroke="var(--bg)" stroke-width="2"/>
+<text class="lab" x="523.5" y="138.2" text-anchor="end">3.81%</text>
+<polyline points="584.3,123.6 637.2,134.3 690.0,138.7" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="584.3" cy="123.6" r="4" fill="var(--s1)" stroke="var(--bg)" stroke-width="2"/>
+<text class="lab" x="584.3" y="113.6" text-anchor="middle">4.65%</text>
+<circle cx="690.0" cy="138.7" r="4" fill="var(--s1)" stroke="var(--bg)" stroke-width="2"/>
+<text class="lab" x="690.0" y="128.7" text-anchor="middle">4.13%</text>
+</svg>

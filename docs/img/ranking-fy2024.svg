@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 979" width="760" height="979" role="img" aria-label="State government long-term debt as a share of GDP, FY2024">
+<style>
+  svg { --bg:#fcfcfb; --ink:#0b0b0b; --ink2:#52514e; --muted:#6f6e69; --grid:#e1e0d9; --axis:#c3c2b7;
+        --s1:#2a78d6; --neutral:#a3a29c; }
+  @media (prefers-color-scheme: dark) {
+    svg { --bg:#1a1a19; --ink:#f0efec; --ink2:#c3c2b7; --muted:#9a9890; --grid:#2c2c2a; --axis:#45453f;
+          --s1:#3987e5; --neutral:#6f6e69; }
+  }
+  text { font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif; fill: var(--ink2); }
+  .title { font-size: 15px; font-weight: 600; fill: var(--ink); }
+  .sub, .tick { font-size: 11px; fill: var(--muted); }
+  .lab { font-size: 11.5px; }
+  .grid { stroke: var(--grid); stroke-width: 1; }
+  .axis { stroke: var(--axis); stroke-width: 1; }
+</style>
+<rect width="760" height="979" rx="8" fill="var(--bg)"/>
+<text class="title" x="20" y="28">State government long-term debt as a share of GDP, FY2024</text>
+<text class="sub" x="20" y="46">Public-purpose long-term debt (Census item 49U) / state GDP, calendar 2023</text>
+<line class="grid" x1="150.0" x2="150.0" y1="72" y2="949"/>
+<text class="tick" x="150.0" y="68" text-anchor="middle">0%</text>
+<line class="grid" x1="330.0" x2="330.0" y1="72" y2="949"/>
+<text class="tick" x="330.0" y="68" text-anchor="middle">5%</text>
+<line class="grid" x1="510.0" x2="510.0" y1="72" y2="949"/>
+<text class="tick" x="510.0" y="68" text-anchor="middle">10%</text>
+<line class="grid" x1="690.0" x2="690.0" y1="72" y2="949"/>
+<text class="tick" x="690.0" y="68" text-anchor="middle">15%</text>
+<text class="lab" x="142" y="90" text-anchor="end">West Virginia</text>
+<path d="M150.0,81.0H673.4Q677.4,81.0 677.4,85.0V88.0Q677.4,92.0 673.4,92.0H150.0Z" fill="var(--s1)"/>
+<text class="lab" x="682.4" y="90">14.65</text>
+<text class="lab" x="142" y="107" text-anchor="end">Rhode Island</text>
+<path d="M150.0,98.0H670.5Q674.5,98.0 674.5,102.0V105.0Q674.5,109.0 670.5,109.0H150.0Z" fill="var(--s1)"/>
+<text class="lab" x="679.5" y="107">14.57</text>
+<text class="lab" x="142" y="124" text-anchor="end">District of Columbia</text>
+<path d="M150.0,115.0H539.1Q543.1,115.0 543.1,119.0V122.0Q543.1,126.0 539.1,126.0H150.0Z" fill="var(--neutral)"/>
+<text class="lab" x="548.1" y="124">10.92</text>
+<text class="lab" x="142" y="141" text-anchor="end">Hawaii</text>
+<path d="M150.0,132.0H524.4Q528.4,132.0 528.4,136.0V139.0Q528.4,143.0 524.4,143.0H150.0Z" fill="var(--s1)"/>
+<text class="lab" x="533.4" y="141">10.51</text>
+<text class="lab" x="142" y="158" text-anchor="end">Connecticut</text>
+<path d="M150.0,149.0H495.2Q499.2,149.0 499.2,153.0V156.0Q499.2,160.0 495.2,160.0H150.0Z" fill="var(--s1)"/>
+<text class="lab" x="504.2" y="158">9.70</text>
+<text class="lab" x="142" y="175" text-anchor="end">Massachusetts</text>
+<path d="M150.0,166.0H463.2Q467.2,166.0 467.2,170.0V173.0Q467.2,177.0 463.2,177.0H150.0Z" fill="var(--s1)"/>
+<text class="lab" x="472.2" y="175">8.81</text>
+<text class="lab" x="142" y="192" text-anchor="end">Alaska</text>
+<path d="M150.0,183.0H451.3Q455.3,183.0 455.3,187.0V190.0Q455.3,194.0 451.3,194.0H150.0Z" fill="var(--s1)"/>
+<text class="lab" x="460.3" y="192">8.48</text>
+<text class="lab" x="142" y="209" text-anchor="end">New Jersey</text>
+<path d="M150.0,200.0H402.7Q406.7,200.0 406.7,204.0V207.0Q406.7,211.0 402.7,211.0H150.0Z" fill="var(--s1)"/>
+<text class="lab" x="411.7" y="209">7.13</text>
+<text class="lab" x="142" y="226" text-anchor="end">New Hampshire</text>
+<path d="M150.0,217.0H381.1Q385.1,217.0 385.1,221.0V224.0Q385.1,228.0 381.1,228.0H150.0Z" fill="var(--s1)"/>
+<text class="lab" x="390.1" y="226">6.53</text>
+<text class="lab" x="142" y="243" text-anchor="end">South Dakota</text>
+<path d="M150.0,234.0H368.5Q372.5,234.0 372.5,238.0V241.0Q372.5,245.0 368.5,245.0H150.0Z" fill="var(--s1)"/>
+<text class="lab" x="377.5" y="243">6.18</text>
+<text class="lab" x="142" y="260" text-anchor="end">Maine</text>
+<path d="M150.0,251.0H353.0Q357.0,251.0 357.0,255.0V258.0Q357.0,262.0 353.0,262.0H150.0Z" fill="var(--s1)"/>
+<text class="lab" x="362.0" y="260">5.75</text>
+<text class="lab" x="142" y="277" text-anchor="end">North Dakota</text>
+<path d="M150.0,268.0H346.9Q350.9,268.0 350.9,272.0V275.0Q350.9,279.0 346.9,279.0H150.0Z" fill="var(--s1)"/>
+<text class="lab" x="355.9" y="277">5.58</text>
+<text class="lab" x="142" y="294" text-anchor="end">New York</text>
+<path d="M150.0,285.0H345.8Q349.8,285.0 349.8,289.0V292.0Q349.8,296.0 345.8,296.0H150.0Z" fill="var(--s1)"/>
+<text class="lab" x="354.8" y="294">5.55</text>
+<text class="lab" x="142" y="311" text-anchor="end">Vermont</text>
+<path d="M150.0,302.0H342.6Q346.6,302.0 346.6,306.0V309.0Q346.6,313.0 342.6,313.0H150.0Z" fill="var(--s1)"/>
+<text class="lab" x="351.6" y="311">5.46</text>
+<text class="lab" x="142" y="328" text-anchor="end">Oregon</text>
+<path d="M150.0,319.0H340.4Q344.4,319.0 344.4,323.0V326.0Q344.4,330.0 340.4,330.0H150.0Z" fill="var(--s1)"/>
+<text class="lab" x="349.4" y="328">5.40</text>
+<text class="lab" x="142" y="345" text-anchor="end">Wisconsin</text>
+<path d="M150.0,336.0H333.2Q337.2,336.0 337.2,340.0V343.0Q337.2,347.0 333.2,347.0H150.0Z" fill="var(--s1)"/>
+<text class="lab" x="342.2" y="345">5.20</text>
+<text class="lab" x="142" y="362" text-anchor="end">Mississippi</text>
+<path d="M150.0,353.0H329.2Q333.2,353.0 333.2,357.0V360.0Q333.2,364.0 329.2,364.0H150.0Z" fill="var(--s1)"/>
+<text class="lab" x="338.2" y="362">5.09</text>
+<text class="lab" x="142" y="379" text-anchor="end">New Mexico</text>
+<path d="M150.0,370.0H328.9Q332.9,370.0 332.9,374.0V377.0Q332.9,381.0 328.9,381.0H150.0Z" fill="var(--s1)"/>
+<text class="lab" x="337.9" y="379">5.08</text>
+<text class="lab" x="142" y="396" text-anchor="end">Louisiana</text>
+<path d="M150.0,387.0H327.4Q331.4,387.0 331.4,391.0V394.0Q331.4,398.0 327.4,398.0H150.0Z" fill="var(--s1)"/>
+<text class="lab" x="336.4" y="396">5.04</text>
+<text class="lab" x="142" y="413" text-anchor="end">Pennsylvania</text>
+<path d="M150.0,404.0H327.4Q331.4,404.0 331.4,408.0V411.0Q331.4,415.0 327.4,415.0H150.0Z" fill="var(--s1)"/>
+<text class="lab" x="336.4" y="413">5.04</text>
+<text class="lab" x="142" y="430" text-anchor="end">Maryland</text>
+<path d="M150.0,421.0H327.1Q331.1,421.0 331.1,425.0V428.0Q331.1,432.0 327.1,432.0H150.0Z" fill="var(--s1)"/>
+<text class="lab" x="336.1" y="430">5.03</text>
+<text class="lab" x="142" y="447" text-anchor="end">Virginia</text>
+<path d="M150.0,438.0H313.0Q317.0,438.0 317.0,442.0V445.0Q317.0,449.0 313.0,449.0H150.0Z" fill="var(--s1)"/>
+<text class="lab" x="322.0" y="447">4.64</text>
+<text class="lab" x="142" y="464" text-anchor="end">South Carolina</text>
+<path d="M150.0,455.0H311.2Q315.2,455.0 315.2,459.0V462.0Q315.2,466.0 311.2,466.0H150.0Z" fill="var(--s1)"/>
+<text class="lab" x="320.2" y="464">4.59</text>
+<text class="lab" x="142" y="481" text-anchor="end">Arkansas</text>
+<path d="M150.0,472.0H308.7Q312.7,472.0 312.7,476.0V479.0Q312.7,483.0 308.7,483.0H150.0Z" fill="var(--s1)"/>
+<text class="lab" x="317.7" y="481">4.52</text>
+<text class="lab" x="142" y="498" text-anchor="end">Colorado</text>
+<path d="M150.0,489.0H305.5Q309.5,489.0 309.5,493.0V496.0Q309.5,500.0 305.5,500.0H150.0Z" fill="var(--s1)"/>
+<text class="lab" x="314.5" y="498">4.43</text>
+<text class="lab" x="142" y="515" text-anchor="end">California</text>
+<path d="M150.0,506.0H300.4Q304.4,506.0 304.4,510.0V513.0Q304.4,517.0 300.4,517.0H150.0Z" fill="var(--s1)"/>
+<text class="lab" x="309.4" y="515">4.29</text>
+<text class="lab" x="142" y="532" text-anchor="end">Oklahoma</text>
+<path d="M150.0,523.0H289.3Q293.3,523.0 293.3,527.0V530.0Q293.3,534.0 289.3,534.0H150.0Z" fill="var(--s1)"/>
+<text class="lab" x="298.3" y="532">3.98</text>
+<text class="lab" x="142" y="549" text-anchor="end">Illinois</text>
+<path d="M150.0,540.0H285.7Q289.7,540.0 289.7,544.0V547.0Q289.7,551.0 285.7,551.0H150.0Z" fill="var(--s1)"/>
+<text class="lab" x="294.7" y="549">3.88</text>
+<text class="lab" x="142" y="566" text-anchor="end">Washington</text>
+<path d="M150.0,557.0H284.6Q288.6,557.0 288.6,561.0V564.0Q288.6,568.0 284.6,568.0H150.0Z" fill="var(--s1)"/>
+<text class="lab" x="293.6" y="566">3.85</text>
+<text class="lab" x="142" y="583" text-anchor="end">Montana</text>
+<path d="M150.0,574.0H279.6Q283.6,574.0 283.6,578.0V581.0Q283.6,585.0 279.6,585.0H150.0Z" fill="var(--s1)"/>
+<text class="lab" x="288.6" y="583">3.71</text>
+<text class="lab" x="142" y="600" text-anchor="end">Michigan</text>
+<path d="M150.0,591.0H277.4Q281.4,591.0 281.4,595.0V598.0Q281.4,602.0 277.4,602.0H150.0Z" fill="var(--s1)"/>
+<text class="lab" x="286.4" y="600">3.65</text>
+<text class="lab" x="142" y="617" text-anchor="end">Ohio</text>
+<path d="M150.0,608.0H277.0Q281.0,608.0 281.0,612.0V615.0Q281.0,619.0 277.0,619.0H150.0Z" fill="var(--s1)"/>
+<text class="lab" x="286.0" y="617">3.64</text>
+<text class="lab" x="142" y="634" text-anchor="end">Alabama</text>
+<path d="M150.0,625.0H273.1Q277.1,625.0 277.1,629.0V632.0Q277.1,636.0 273.1,636.0H150.0Z" fill="var(--s1)"/>
+<text class="lab" x="282.1" y="634">3.53</text>
+<text class="lab" x="142" y="651" text-anchor="end">Kentucky</text>
+<path d="M150.0,642.0H273.1Q277.1,642.0 277.1,646.0V649.0Q277.1,653.0 273.1,653.0H150.0Z" fill="var(--s1)"/>
+<text class="lab" x="282.1" y="651">3.53</text>
+<text class="lab" x="142" y="668" text-anchor="end">Minnesota</text>
+<path d="M150.0,659.0H272.4Q276.4,659.0 276.4,663.0V666.0Q276.4,670.0 272.4,670.0H150.0Z" fill="var(--s1)"/>
+<text class="lab" x="281.4" y="668">3.51</text>
+<text class="lab" x="142" y="685" text-anchor="end">Delaware</text>
+<path d="M150.0,676.0H267.0Q271.0,676.0 271.0,680.0V683.0Q271.0,687.0 267.0,687.0H150.0Z" fill="var(--s1)"/>
+<text class="lab" x="276.0" y="685">3.36</text>
+<text class="lab" x="142" y="702" text-anchor="end">Kansas</text>
+<path d="M150.0,693.0H263.7Q267.7,693.0 267.7,697.0V700.0Q267.7,704.0 263.7,704.0H150.0Z" fill="var(--s1)"/>
+<text class="lab" x="272.7" y="702">3.27</text>
+<text class="lab" x="142" y="719" text-anchor="end">Iowa</text>
+<path d="M150.0,710.0H259.4Q263.4,710.0 263.4,714.0V717.0Q263.4,721.0 259.4,721.0H150.0Z" fill="var(--s1)"/>
+<text class="lab" x="268.4" y="719">3.15</text>
+<text class="lab" x="142" y="736" text-anchor="end">Wyoming</text>
+<path d="M150.0,727.0H235.6Q239.6,727.0 239.6,731.0V734.0Q239.6,738.0 235.6,738.0H150.0Z" fill="var(--s1)"/>
+<text class="lab" x="244.6" y="736">2.49</text>
+<text class="lab" x="142" y="753" text-anchor="end">Texas</text>
+<path d="M150.0,744.0H233.1Q237.1,744.0 237.1,748.0V751.0Q237.1,755.0 233.1,755.0H150.0Z" fill="var(--s1)"/>
+<text class="lab" x="242.1" y="753">2.42</text>
+<text class="lab" x="142" y="770" text-anchor="end">Utah</text>
+<path d="M150.0,761.0H214.8Q218.8,761.0 218.8,765.0V768.0Q218.8,772.0 214.8,772.0H150.0Z" fill="var(--s1)"/>
+<text class="lab" x="223.8" y="770">1.91</text>
+<text class="lab" x="142" y="787" text-anchor="end">Nebraska</text>
+<path d="M150.0,778.0H210.8Q214.8,778.0 214.8,782.0V785.0Q214.8,789.0 210.8,789.0H150.0Z" fill="var(--s1)"/>
+<text class="lab" x="219.8" y="787">1.80</text>
+<text class="lab" x="142" y="804" text-anchor="end">Indiana</text>
+<path d="M150.0,795.0H207.9Q211.9,795.0 211.9,799.0V802.0Q211.9,806.0 207.9,806.0H150.0Z" fill="var(--s1)"/>
+<text class="lab" x="216.9" y="804">1.72</text>
+<text class="lab" x="142" y="821" text-anchor="end">Tennessee</text>
+<path d="M150.0,812.0H206.8Q210.8,812.0 210.8,816.0V819.0Q210.8,823.0 206.8,823.0H150.0Z" fill="var(--s1)"/>
+<text class="lab" x="215.8" y="821">1.69</text>
+<text class="lab" x="142" y="838" text-anchor="end">Georgia</text>
+<path d="M150.0,829.0H206.1Q210.1,829.0 210.1,833.0V836.0Q210.1,840.0 206.1,840.0H150.0Z" fill="var(--s1)"/>
+<text class="lab" x="215.1" y="838">1.67</text>
+<text class="lab" x="142" y="855" text-anchor="end">North Carolina</text>
+<path d="M150.0,846.0H205.0Q209.0,846.0 209.0,850.0V853.0Q209.0,857.0 205.0,857.0H150.0Z" fill="var(--s1)"/>
+<text class="lab" x="214.0" y="855">1.64</text>
+<text class="lab" x="142" y="872" text-anchor="end">Missouri</text>
+<path d="M150.0,863.0H204.0Q208.0,863.0 208.0,867.0V870.0Q208.0,874.0 204.0,874.0H150.0Z" fill="var(--s1)"/>
+<text class="lab" x="213.0" y="872">1.61</text>
+<text class="lab" x="142" y="889" text-anchor="end">Arizona</text>
+<path d="M150.0,880.0H192.1Q196.1,880.0 196.1,884.0V887.0Q196.1,891.0 192.1,891.0H150.0Z" fill="var(--s1)"/>
+<text class="lab" x="201.1" y="889">1.28</text>
+<text class="lab" x="142" y="906" text-anchor="end">Florida</text>
+<path d="M150.0,897.0H191.0Q195.0,897.0 195.0,901.0V904.0Q195.0,908.0 191.0,908.0H150.0Z" fill="var(--s1)"/>
+<text class="lab" x="200.0" y="906">1.25</text>
+<text class="lab" x="142" y="923" text-anchor="end">Nevada</text>
+<path d="M150.0,914.0H187.0Q191.0,914.0 191.0,918.0V921.0Q191.0,925.0 187.0,925.0H150.0Z" fill="var(--s1)"/>
+<text class="lab" x="196.0" y="923">1.14</text>
+<text class="lab" x="142" y="940" text-anchor="end">Idaho</text>
+<path d="M150.0,931.0H167.6Q171.6,931.0 171.6,935.0V938.0Q171.6,942.0 167.6,942.0H150.0Z" fill="var(--s1)"/>
+<text class="lab" x="176.6" y="940">0.60</text>
+<line class="axis" x1="150.0" x2="150.0" y1="72" y2="949"/>
+<text class="sub" x="20" y="967">Gray bar: DC (city, county and state functions in one government). Source: Census Bureau item 49U; BEA GDP by state.</text>
+</svg>

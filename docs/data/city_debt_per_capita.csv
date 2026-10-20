@@ -1,0 +1,79 @@
+name,fiscal_year,era,fiscal_year_end,lt_debt_public_k,population,debt_per_capita,note
+Los Angeles,2012,2012-2021,0630,21311356,3809020,5595.0,Excludes LAUSD and Los Angeles County.
+Los Angeles,2013,2012-2021,0630,22258652,3830206,5811.0,Excludes LAUSD and Los Angeles County.
+Los Angeles,2014,2012-2021,0630,22907118,3852446,5946.0,Excludes LAUSD and Los Angeles County.
+Los Angeles,2015,2012-2021,0630,23925752,3870990,6181.0,Excludes LAUSD and Los Angeles County.
+Los Angeles,2016,2012-2021,0630,25025799,3892691,6429.0,Excludes LAUSD and Los Angeles County.
+Los Angeles,2017,2012-2021,0630,25878694,3908706,6621.0,Excludes LAUSD and Los Angeles County.
+Los Angeles,2018,2012-2021,0630,28263382,3918411,7213.0,Excludes LAUSD and Los Angeles County.
+Los Angeles,2019,2012-2021,0630,33474305,3916642,8547.0,Excludes LAUSD and Los Angeles County.
+Los Angeles,2020,2012-2021,0630,31912333,3910544,8161.0,Excludes LAUSD and Los Angeles County.
+Los Angeles,2021,2012-2021,0630,34235861,3896473,8786.0,Excludes LAUSD and Los Angeles County.
+Los Angeles,2022,2022-2024,0630,37323309,3831478,9741.0,Excludes LAUSD and Los Angeles County.
+Los Angeles,2023,2022-2024,0630,39176394,3833523,10219.0,Excludes LAUSD and Los Angeles County.
+Los Angeles,2024,2022-2024,0630,39356866,3848289,10227.0,Excludes LAUSD and Los Angeles County.
+"Washington, DC",2012,2012-2021,0930,10452526,617465,16928.0,"City, county, state and school functions in one government."
+"Washington, DC",2013,2012-2021,0930,11288653,630643,17900.0,"City, county, state and school functions in one government."
+"Washington, DC",2014,2012-2021,0930,11982491,644203,18600.0,"City, county, state and school functions in one government."
+"Washington, DC",2015,2012-2021,0930,12645279,653986,19336.0,"City, county, state and school functions in one government."
+"Washington, DC",2016,2012-2021,0930,12812833,665135,19264.0,"City, county, state and school functions in one government."
+"Washington, DC",2017,2012-2021,0930,13122458,673428,19486.0,"City, county, state and school functions in one government."
+"Washington, DC",2018,2012-2021,0930,13869265,680670,20376.0,"City, county, state and school functions in one government."
+"Washington, DC",2019,2012-2021,0930,14656881,685476,21382.0,"City, county, state and school functions in one government."
+"Washington, DC",2020,2012-2021,0930,16208744,687320,23583.0,"City, county, state and school functions in one government."
+"Washington, DC",2021,2012-2021,0930,15691270,670958,23386.0,"City, county, state and school functions in one government."
+"Washington, DC",2022,2022-2024,0930,18487613,669637,27608.0,"City, county, state and school functions in one government."
+"Washington, DC",2023,2022-2024,0930,18863299,674501,27966.0,"City, county, state and school functions in one government."
+"Washington, DC",2024,2022-2024,0930,19085457,682559,27962.0,"City, county, state and school functions in one government."
+Miami,2012,2012-2021,0930,798504,403041,1981.0,Excludes Miami-Dade County and its school district.
+Miami,2013,2012-2021,0930,773062,404722,1910.0,Excludes Miami-Dade County and its school district.
+Miami,2014,2012-2021,0930,672821,406385,1656.0,Excludes Miami-Dade County and its school district.
+Miami,2015,2012-2021,0930,698132,412962,1691.0,Excludes Miami-Dade County and its school district.
+Miami,2016,2012-2021,0930,673762,419714,1605.0,Excludes Miami-Dade County and its school district.
+Miami,2017,2012-2021,0930,652345,430938,1514.0,Excludes Miami-Dade County and its school district.
+Miami,2018,2012-2021,0930,660861,435220,1518.0,Excludes Miami-Dade County and its school district.
+Miami,2019,2012-2021,0930,665713,438403,1518.0,Excludes Miami-Dade County and its school district.
+Miami,2020,2012-2021,0930,601914,440690,1366.0,Excludes Miami-Dade County and its school district.
+Miami,2021,2012-2021,0930,548406,442895,1238.0,Excludes Miami-Dade County and its school district.
+Miami,2022,2022-2024,0930,667122,442275,1508.0,Excludes Miami-Dade County and its school district.
+Miami,2023,2022-2024,0930,610916,460762,1326.0,Excludes Miami-Dade County and its school district.
+Miami,2024,2022-2024,0930,401207,474744,845.0,Excludes Miami-Dade County and its school district.
+Chicago,2012,2012-2021,1231,20400303,2715964,7511.0,"Excludes Chicago Public Schools, the Park District and Cook County."
+Chicago,2013,2012-2021,1231,20862134,2733275,7633.0,"Excludes Chicago Public Schools, the Park District and Cook County."
+Chicago,2014,2012-2021,1231,21368454,2746132,7781.0,"Excludes Chicago Public Schools, the Park District and Cook County."
+Chicago,2015,2012-2021,1231,22225328,2753676,8071.0,"Excludes Chicago Public Schools, the Park District and Cook County."
+Chicago,2016,2012-2021,1231,23234193,2757203,8427.0,"Excludes Chicago Public Schools, the Park District and Cook County."
+Chicago,2017,2012-2021,1231,23176487,2755833,8410.0,"Excludes Chicago Public Schools, the Park District and Cook County."
+Chicago,2018,2012-2021,1231,25376612,2756313,9207.0,"Excludes Chicago Public Schools, the Park District and Cook County."
+Chicago,2019,2012-2021,1231,26896455,2753146,9769.0,"Excludes Chicago Public Schools, the Park District and Cook County."
+Chicago,2020,2012-2021,1231,27453234,2749996,9983.0,"Excludes Chicago Public Schools, the Park District and Cook County."
+Chicago,2021,2012-2021,1231,26721488,2741640,9747.0,"Excludes Chicago Public Schools, the Park District and Cook County."
+Chicago,2022,2022-2024,1231,23158939,2705934,8559.0,"Excludes Chicago Public Schools, the Park District and Cook County."
+Chicago,2023,2022-2024,1231,19596390,2680609,7310.0,"Excludes Chicago Public Schools, the Park District and Cook County."
+Chicago,2024,2022-2024,1231,27514719,2698758,10195.0,"Excludes Chicago Public Schools, the Park District and Cook County."
+New York City,2012,2012-2021,0630,113359986,8337907,13596.0,"Includes its school system, CUNY community colleges and dependent authorities."
+New York City,2013,2012-2021,0630,116034910,8463961,13709.0,"Includes its school system, CUNY community colleges and dependent authorities."
+New York City,2014,2012-2021,0630,119069368,8565517,13901.0,"Includes its school system, CUNY community colleges and dependent authorities."
+New York City,2015,2012-2021,0630,120311873,8655238,13900.0,"Includes its school system, CUNY community colleges and dependent authorities."
+New York City,2016,2012-2021,0630,122544685,8736590,14027.0,"Includes its school system, CUNY community colleges and dependent authorities."
+New York City,2017,2012-2021,0630,124800486,8794592,14191.0,"Includes its school system, CUNY community colleges and dependent authorities."
+New York City,2018,2012-2021,0630,127378187,8815395,14450.0,"Includes its school system, CUNY community colleges and dependent authorities."
+New York City,2019,2012-2021,0630,128083045,8826377,14511.0,"Includes its school system, CUNY community colleges and dependent authorities."
+New York City,2020,2012-2021,0630,133585856,8824751,15138.0,"Includes its school system, CUNY community colleges and dependent authorities."
+New York City,2021,2012-2021,0630,125040949,8751188,14288.0,"Includes its school system, CUNY community colleges and dependent authorities."
+New York City,2022,2022-2024,0630,127158571,8447958,15052.0,"Includes its school system, CUNY community colleges and dependent authorities."
+New York City,2023,2022-2024,0630,131148670,8362665,15683.0,"Includes its school system, CUNY community colleges and dependent authorities."
+New York City,2024,2022-2024,0630,137250931,8433834,16274.0,"Includes its school system, CUNY community colleges and dependent authorities."
+Dallas,2012,2012-2021,0930,7714935,1213245,6359.0,"Excludes Dallas ISD, Dallas County and DART."
+Dallas,2013,2012-2021,0930,8199535,1232985,6650.0,"Excludes Dallas ISD, Dallas County and DART."
+Dallas,2014,2012-2021,0930,9977609,1245559,8011.0,"Excludes Dallas ISD, Dallas County and DART."
+Dallas,2015,2012-2021,0930,10091975,1261737,7998.0,"Excludes Dallas ISD, Dallas County and DART."
+Dallas,2016,2012-2021,0930,10409884,1279859,8134.0,"Excludes Dallas ISD, Dallas County and DART."
+Dallas,2017,2012-2021,0930,10686004,1298595,8229.0,"Excludes Dallas ISD, Dallas County and DART."
+Dallas,2018,2012-2021,0930,10627121,1313305,8092.0,"Excludes Dallas ISD, Dallas County and DART."
+Dallas,2019,2012-2021,0930,11094568,1308750,8477.0,"Excludes Dallas ISD, Dallas County and DART."
+Dallas,2020,2012-2021,0930,11126834,1306300,8518.0,"Excludes Dallas ISD, Dallas County and DART."
+Dallas,2021,2012-2021,0930,11059245,1303503,8484.0,"Excludes Dallas ISD, Dallas County and DART."
+Dallas,2022,2022-2024,0930,11122228,1290763,8617.0,"Excludes Dallas ISD, Dallas County and DART."
+Dallas,2023,2022-2024,0930,12447869,1303744,9548.0,"Excludes Dallas ISD, Dallas County and DART."
+Dallas,2024,2022-2024,0930,12900136,1318565,9783.0,"Excludes Dallas ISD, Dallas County and DART."

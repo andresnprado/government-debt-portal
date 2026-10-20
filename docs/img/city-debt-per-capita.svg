@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" width="760" height="270" role="img" aria-label="City government long-term debt per resident, FY2024">
+<style>
+  svg { --bg:#fcfcfb; --ink:#0b0b0b; --ink2:#52514e; --muted:#6f6e69; --grid:#e1e0d9; --axis:#c3c2b7;
+        --s1:#2a78d6; --neutral:#a3a29c; }
+  @media (prefers-color-scheme: dark) {
+    svg { --bg:#1a1a19; --ink:#f0efec; --ink2:#c3c2b7; --muted:#9a9890; --grid:#2c2c2a; --axis:#45453f;
+          --s1:#3987e5; --neutral:#6f6e69; }
+  }
+  text { font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif; fill: var(--ink2); }
+  .title { font-size: 15px; font-weight: 600; fill: var(--ink); }
+  .sub, .tick { font-size: 11px; fill: var(--muted); }
+  .lab { font-size: 11.5px; }
+  .grid { stroke: var(--grid); stroke-width: 1; }
+  .axis { stroke: var(--axis); stroke-width: 1; }
+</style>
+<rect width="760" height="270" rx="8" fill="var(--bg)"/>
+<text class="title" x="20" y="28">City government long-term debt per resident, FY2024</text>
+<text class="sub" x="20" y="46">Census item 49U / Census population estimate (July 2023)</text>
+<line class="grid" x1="150.0" x2="150.0" y1="74" y2="240"/>
+<text class="tick" x="150.0" y="70" text-anchor="middle">$0K</text>
+<line class="grid" x1="323.3" x2="323.3" y1="74" y2="240"/>
+<text class="tick" x="323.3" y="70" text-anchor="middle">$10K</text>
+<line class="grid" x1="496.7" x2="496.7" y1="74" y2="240"/>
+<text class="tick" x="496.7" y="70" text-anchor="middle">$20K</text>
+<line class="grid" x1="670.0" x2="670.0" y1="74" y2="240"/>
+<text class="tick" x="670.0" y="70" text-anchor="middle">$30K</text>
+<text class="lab" x="142" y="97" text-anchor="end">Washington, DC</text>
+<path d="M150.0,87.0H630.7Q634.7,87.0 634.7,91.0V95.0Q634.7,99.0 630.7,99.0H150.0Z" fill="var(--s1)"/>
+<text class="lab" x="640.7" y="97">$27,962</text>
+<text class="lab" x="142" y="123" text-anchor="end">New York City</text>
+<path d="M150.0,113.0H428.1Q432.1,113.0 432.1,117.0V121.0Q432.1,125.0 428.1,125.0H150.0Z" fill="var(--s1)"/>
+<text class="lab" x="438.1" y="123">$16,274</text>
+<text class="lab" x="142" y="149" text-anchor="end">Los Angeles</text>
+<path d="M150.0,139.0H323.3Q327.3,139.0 327.3,143.0V147.0Q327.3,151.0 323.3,151.0H150.0Z" fill="var(--s1)"/>
+<text class="lab" x="333.3" y="149">$10,227</text>
+<text class="lab" x="142" y="175" text-anchor="end">Chicago</text>
+<path d="M150.0,165.0H322.7Q326.7,165.0 326.7,169.0V173.0Q326.7,177.0 322.7,177.0H150.0Z" fill="var(--s1)"/>
+<text class="lab" x="332.7" y="175">$10,195</text>
+<text class="lab" x="142" y="201" text-anchor="end">Dallas</text>
+<path d="M150.0,191.0H315.6Q319.6,191.0 319.6,195.0V199.0Q319.6,203.0 315.6,203.0H150.0Z" fill="var(--s1)"/>
+<text class="lab" x="325.6" y="201">$9,783</text>
+<text class="lab" x="142" y="227" text-anchor="end">Miami</text>
+<path d="M150.0,217.0H160.6Q164.6,217.0 164.6,221.0V225.0Q164.6,229.0 160.6,229.0H150.0Z" fill="var(--s1)"/>
+<text class="lab" x="170.6" y="227">$845</text>
+<line class="axis" x1="150.0" x2="150.0" y1="74" y2="240"/>
+<text class="sub" x="20" y="258">City government only: NYC includes its schools; Chicago, LA, Dallas and Miami exclude their school districts and counties.</text>
+</svg>

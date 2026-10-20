@@ -1,0 +1,897 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>State Debt to GDP</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Long-term debt of U.S. state governments as a share of state GDP, FY2012-2024, from Census Bureau finance data and BEA GDP.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: a filter row scopes everything; a tall ranking on the left, the
+   time-series, decomposition and city panels stacked on the right; notes last.
+   Look: a quiet analyst's worksheet - warm-neutral paper, one blue accent,
+   plex type, codes like 49U set in mono. Chart colors from a validated palette. */
+:root {
+  --page: #f6f6f3;
+  --surface: #fcfcfb;
+  --ink: #0b0b0b;
+  --ink-2: #52514e;
+  --muted: #6f6e69;
+  --grid: #e1e0d9;
+  --axis: #c3c2b7;
+  --border: rgba(11, 11, 11, 0.10);
+  --band: rgba(42, 120, 214, 0.07);
+  --link: #1c5cab;
+  --s1: #2a78d6;
+  --s2: #eb6834;
+  --s3: #1baf7a;
+  --s4: #eda100;
+  --neutral-bar: #a3a29c;
+  --warn: #fab219;
+  --warn-ink: #7a4f00;
+  --good-ink: #006300;
+  --bad-ink: #b42c2c;
+  --font-ui: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --radius: 8px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink-2: #c3c2b7; --muted: #9a9890;
+    --grid: #2c2c2a; --axis: #45453f; --border: rgba(255, 255, 255, 0.10);
+    --band: rgba(57, 135, 229, 0.12); --link: #86b6ef;
+    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --neutral-bar: #6f6e69;
+    --warn: #fab219; --warn-ink: #fab219; --good-ink: #0ca30c; --bad-ink: #e66767;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink-2: #c3c2b7; --muted: #9a9890;
+  --grid: #2c2c2a; --axis: #45453f; --border: rgba(255, 255, 255, 0.10);
+  --band: rgba(57, 135, 229, 0.12); --link: #86b6ef;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --neutral-bar: #6f6e69;
+  --warn: #fab219; --warn-ink: #fab219; --good-ink: #0ca30c; --bad-ink: #e66767;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+[hidden] { display: none !important; }
+body {
+  background: var(--page);
+  color: var(--ink);
+  font: 400 15px/1.5 var(--font-ui);
+  -webkit-text-size-adjust: 100%;
+}
+.page {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding-block: 28px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid;
+  gap: 20px;
+}
+a { color: var(--link); text-underline-offset: 2px; }
+a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible,
+summary:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--s1); outline-offset: 2px; }
+code, .mono { font-family: var(--font-mono); font-size: 0.92em; }
+
+/* Header */
+.top { display: grid; gap: 6px; }
+.eyebrow { margin: 0; color: var(--muted); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500; }
+h1 { margin: 0; font-size: clamp(28px, 4vw, 38px); line-height: 1.1; font-weight: 600; letter-spacing: -0.01em; text-wrap: balance; }
+.lede { margin: 0; max-width: 68ch; color: var(--ink-2); }
+
+/* Filter row */
+.filters {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px;
+  padding: 12px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+}
+.field { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.field-label { font-size: 12px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; font-weight: 500; }
+select, button { font: inherit; color: var(--ink); }
+select {
+  background: var(--surface); border: 1px solid var(--axis); border-radius: 6px; padding: 5px 8px; min-height: 32px;
+}
+.era {
+  font-size: 12px; color: var(--ink-2); border: 1px solid var(--border); border-radius: 999px; padding: 3px 10px;
+  background: var(--page);
+}
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 3px 4px 3px 10px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--page); font-size: 13px;
+}
+.chip button {
+  border: 0; background: transparent; cursor: pointer; width: 22px; height: 22px; border-radius: 50%;
+  display: grid; place-items: center; color: var(--muted); font-size: 15px; line-height: 1;
+}
+.chip button:hover { background: var(--grid); color: var(--ink); }
+.key { width: 14px; height: 2px; border-radius: 1px; display: inline-block; flex: none; }
+.swatch { width: 10px; height: 10px; border-radius: 2px; display: inline-block; flex: none; }
+.toggle { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-2); cursor: pointer; }
+.toggle input { width: 16px; height: 16px; accent-color: var(--s1); margin: 0; }
+
+/* Stat tiles */
+.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.tile {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 14px 16px; display: grid; gap: 2px; align-content: start;
+}
+.tile-label { font-size: 13px; color: var(--ink-2); }
+.tile-value { font-size: 30px; font-weight: 600; line-height: 1.15; letter-spacing: -0.01em; }
+.tile-sub { font-size: 13px; color: var(--muted); }
+.delta-good { color: var(--good-ink); }
+.delta-bad { color: var(--bad-ink); }
+
+/* Panels */
+.grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px; align-items: start; }
+.stack { display: grid; gap: 20px; min-width: 0; }
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 16px 16px 12px; display: grid; gap: 10px; min-width: 0;
+}
+.card h2 { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.3; text-wrap: balance; }
+.sub { margin: 2px 0 0; color: var(--ink-2); font-size: 13.5px; max-width: 70ch; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--ink-2); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.chart { width: 100%; min-width: 0; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chart text { font-family: var(--font-ui); }
+.fine { margin: 0; font-size: 12.5px; color: var(--muted); }
+.empty { margin: 8px 0; font-size: 14px; color: var(--ink-2); }
+.flag {
+  display: inline-block; width: 0; height: 0; border-left: 5px solid transparent; border-right: 5px solid transparent;
+  border-bottom: 9px solid var(--warn); vertical-align: 0;
+}
+.row-hit { cursor: pointer; }
+.row-hit:focus { outline: none; }
+.row-hit:focus-visible .hit { stroke: var(--s1); stroke-width: 2; }
+
+details { font-size: 13.5px; }
+summary { cursor: pointer; color: var(--link); width: max-content; }
+.table-wrap { overflow-x: auto; margin-top: 8px; max-height: 360px; overflow-y: auto; border: 1px solid var(--border); border-radius: 6px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { padding: 5px 10px; text-align: left; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+th { position: sticky; top: 0; background: var(--surface); color: var(--ink-2); font-weight: 500; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Notes */
+.notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
+.notes .card { padding: 18px 20px; align-content: start; }
+.notes h2 { font-size: 16px; }
+.notes ul, .notes ol { margin: 0; padding-left: 18px; display: grid; gap: 8px; font-size: 14px; color: var(--ink-2); max-width: 70ch; }
+.notes p { margin: 0; font-size: 14px; color: var(--ink-2); max-width: 70ch; }
+.formula {
+  font-family: var(--font-mono); font-size: 13px; background: var(--page); border: 1px solid var(--border);
+  border-radius: 6px; padding: 10px 12px; overflow-x: auto; white-space: pre; color: var(--ink);
+}
+.downloads { list-style: none; padding: 0 !important; }
+footer { color: var(--muted); font-size: 12.5px; }
+
+/* Tooltip */
+.tip {
+  position: fixed; z-index: 20; pointer-events: none; min-width: 150px; max-width: 260px;
+  background: var(--surface); color: var(--ink); border: 1px solid var(--border); border-radius: 8px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.14); padding: 8px 10px; font-size: 13px; display: grid; gap: 3px;
+}
+.tip-title { font-weight: 600; }
+.tip-row { display: flex; align-items: center; gap: 8px; }
+.tip-row strong { font-variant-numeric: tabular-nums; }
+.tip-row .lab { color: var(--ink-2); }
+.tip-note { color: var(--muted); font-size: 12px; }
+
+@media (max-width: 980px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .notes { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 700px) {
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tile-value { font-size: 24px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bar, .row-hit .hit { transition: opacity 120ms ease; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <p class="eyebrow">State &amp; local government finance &middot; FY2012&ndash;2024</p>
+    <h1>State Debt to GDP</h1>
+    <p class="lede">Long-term debt owed by each state government as a share of its state&rsquo;s economy.
+      Census Bureau long-term debt outstanding (item <span class="mono">49U</span>) divided by
+      Bureau of Economic Analysis state GDP, for the 50 states and DC, plus debt per resident for five large cities.</p>
+  </header>
+
+  <div class="filters" role="group" aria-label="Dashboard filters">
+    <div class="field">
+      <label class="field-label" for="fy">Fiscal year</label>
+      <select id="fy"></select>
+      <span class="era" id="era"></span>
+    </div>
+    <div class="field">
+      <span class="field-label" id="compare-label">Compare</span>
+      <div class="chips" id="chips" aria-labelledby="compare-label"></div>
+      <select id="add-state" aria-label="Add a state to compare"></select>
+    </div>
+    <label class="toggle" for="conduit">
+      <input type="checkbox" id="conduit">
+      Before FY2022, include conduit debt (<span class="mono">44T</span>)
+    </label>
+  </div>
+
+  <section class="tiles" id="tiles" aria-live="polite"></section>
+
+  <div class="grid">
+    <section class="card" aria-labelledby="rank-title">
+      <div>
+        <h2 id="rank-title">Ranking</h2>
+        <p class="sub" id="rank-sub"></p>
+      </div>
+      <div class="chart" id="ranking"></div>
+      <div class="legend">
+        <span><i class="swatch" style="background: var(--s1)"></i>State government</span>
+        <span><i class="swatch" style="background: var(--neutral-bar)"></i>DC (city, county and state in one)</span>
+        <span><i class="flag" aria-hidden="true"></i>Check: debt changed more than 10% without matching borrowing</span>
+      </div>
+      <p class="fine">Select a state to add it to the comparison.</p>
+      <details><summary>Show table</summary><div class="table-wrap" id="rank-table"></div></details>
+    </section>
+
+    <div class="stack">
+      <section class="card" aria-labelledby="trend-title">
+        <div>
+          <h2 id="trend-title">Over time</h2>
+          <p class="sub">Debt to GDP, FY2012&ndash;2024. The line breaks where the Census Bureau redefined
+            state debt in FY2022: compare years within each side, never across it.</p>
+        </div>
+        <div class="legend" id="trend-legend"></div>
+        <div class="chart" id="trend"></div>
+        <details><summary>Show table</summary><div class="table-wrap" id="trend-table"></div></details>
+      </section>
+
+      <section class="card" aria-labelledby="why-title">
+        <div>
+          <h2 id="why-title">Why did the ratio move?</h2>
+          <p class="sub">A ratio falls when debt shrinks or when the economy grows faster than debt.
+            Growth from the first to the last year of each period, for the states being compared.</p>
+        </div>
+        <div class="legend">
+          <span><i class="swatch" style="background: var(--s1)"></i>Debt growth</span>
+          <span><i class="swatch" style="background: var(--neutral-bar)"></i>GDP growth (nominal)</span>
+        </div>
+        <div class="chart" id="why"></div>
+        <details><summary>Show table</summary><div class="table-wrap" id="why-table"></div></details>
+      </section>
+
+      <section class="card" aria-labelledby="city-title">
+        <div>
+          <h2 id="city-title">Cities: debt per resident</h2>
+          <p class="sub" id="city-sub"></p>
+        </div>
+        <div class="chart" id="cities"></div>
+        <ol class="fine" id="city-notes" style="margin:0; padding-left:18px; display:grid; gap:2px"></ol>
+        <details><summary>Show table</summary><div class="table-wrap" id="city-table"></div></details>
+      </section>
+    </div>
+  </div>
+
+  <div class="notes">
+    <section class="card" aria-labelledby="read-title">
+      <h2 id="read-title">Read before comparing</h2>
+      <ul>
+        <li><strong>State government only.</strong> Debt of cities, counties and school districts is not included, so
+          states that leave borrowing to local governments look lighter.</li>
+        <li><strong>All debt, not only tax-supported debt.</strong> Census counts general obligation bonds and the
+          revenue bonds of state agencies and authorities. Rating agencies usually measure narrower tax-supported debt.</li>
+        <li><strong>The FY2022 break.</strong> With its 2022 Census of Governments the Census Bureau dropped conduit
+          debt (<span class="mono">44T</span>) and moved other debt into <span class="mono">49U</span>. Long-term debt
+          jumped more than 20% that year for 39 of 51 governments, against 2.7% of all other year-to-year steps.</li>
+        <li><strong>Nominal GDP.</strong> From FY2022 to FY2024, 44 of 50 ratios fell. State GDP grew a median 18%
+          in current dollars (11&ndash;26%), partly from inflation, while debt grew a median 1.8%.</li>
+        <li><strong>DC</strong> is one government doing city, county, state and school work, so it is not a like-for-like
+          comparison with state governments.</li>
+        <li><strong>City figures</strong> cover the city government only and exclude overlapping school districts and
+          counties, which differ city by city (see the notes under the chart).</li>
+      </ul>
+    </section>
+    <section class="card" aria-labelledby="method-title">
+      <h2 id="method-title">How the numbers are built</h2>
+      <div class="formula">debt to GDP (%) = 100 &times; debt (thousands $)
+                    &divide; (GDP (millions $) &times; 1,000)
+debt per resident  = debt (thousands $) &times; 1,000 &divide; population</div>
+      <p><strong>Debt</strong> is long-term debt outstanding at fiscal year-end, Census item <span class="mono">49U</span>
+        (public purposes), from the Census Bureau&rsquo;s Individual Unit Files.</p>
+      <p><strong>Timing.</strong> Census fiscal year Y covers fiscal years ending July 1, Y&minus;1 to June 30, Y. Each
+        contains July 1 of Y&minus;1, so year Y is matched to the July 1, Y&minus;1 population and to calendar-year
+        Y&minus;1 GDP.</p>
+      <p><strong>Checks.</strong> Every load reconciles state-government amounts to Census&rsquo;s published totals. The
+        flag marks years where year-end debt differs from beginning debt plus issues minus retirements by more than
+        10% (FY2022 excluded as the known reclassification).</p>
+      <p><strong>Sources.</strong></p>
+      <ul id="sources"></ul>
+      <p><strong>Data.</strong></p>
+      <ul class="downloads">
+  <li><a href="data/state_debt_to_gdp.csv">State debt to GDP, FY2012&ndash;2024 (CSV)</a></li>
+  <li><a href="data/state_median_debt_to_gdp.csv">50-state median by year (CSV)</a></li>
+  <li><a href="data/city_debt_per_capita.csv">City debt per capita (CSV)</a></li>
+</ul>
+      <p class="fine" id="citation"></p>
+    </section>
+  </div>
+
+  <footer id="footer"></footer>
+</div>
+
+<div class="tip" id="tip" role="tooltip" hidden></div>
+
+<script src="data/dashboard-data.js"></script>
+<script>
+(function () {
+  "use strict";
+  var D = window.DEBT_DATA;
+  var SVG = "http://www.w3.org/2000/svg";
+  var YEARS = D.meta.fiscal_years;
+  var RECLASS = D.meta.reclass_year;
+  var SLOTS = ["--s2", "--s3", "--s4"];          // compared states; --s1 is the median line
+  var MAX_COMPARE = 3;
+
+  // ---------- state ----------
+  var byState = {};                                // fips -> {name, is_dc, years: {fy: row}}
+  D.states.forEach(function (r) {
+    var s = byState[r.state_fips] || (byState[r.state_fips] = { fips: r.state_fips, name: r.state_name, is_dc: r.is_dc, years: {} });
+    s.years[r.fiscal_year] = r;
+  });
+  var medians = {};
+  D.medians.forEach(function (m) { medians[m.fiscal_year] = m; });
+  var stateList = Object.keys(byState).map(function (k) { return byState[k]; })
+    .sort(function (a, b) { return a.name.localeCompare(b.name); });
+
+  var ui = { fy: YEARS[YEARS.length - 1], compare: ["17", "06", "54"], conduit: false };
+  var slotOf = {};                                 // fips -> slot var; color follows the state
+  ui.compare.forEach(function (f, i) { slotOf[f] = SLOTS[i]; });
+  try {
+    var saved = JSON.parse(localStorage.getItem("debt-gdp-ui") || "null");
+    if (saved && YEARS.indexOf(saved.fy) >= 0) ui.fy = saved.fy;
+    if (saved && Array.isArray(saved.compare)) {
+      ui.compare = saved.compare.filter(function (f) { return byState[f]; }).slice(0, MAX_COMPARE);
+      slotOf = {};
+      ui.compare.forEach(function (f, i) { slotOf[f] = SLOTS[i]; });
+    }
+    if (saved && typeof saved.conduit === "boolean") ui.conduit = saved.conduit;
+  } catch (e) { /* storage unavailable: use defaults */ }
+  function persist() {
+    try { localStorage.setItem("debt-gdp-ui", JSON.stringify(ui)); } catch (e) { /* ignore */ }
+  }
+
+  // ---------- helpers ----------
+  function $(id) { return document.getElementById(id); }
+  function cssVar(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+  function svgEl(tag, attrs, parent) {
+    var el = document.createElementNS(SVG, tag);
+    for (var k in attrs) el.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(el);
+    return el;
+  }
+  function htmlEl(tag, cls, text) {
+    var el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (text != null) el.textContent = text;
+    return el;
+  }
+  function pct(v, d) { return v == null ? "n/a" : v.toFixed(d == null ? 2 : d) + "%"; }
+  function pp(v) { return (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(2) + " pp"; }
+  function signedPct(v) { return (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(1) + "%"; }
+  function bn(k) { return "$" + (k / 1e6).toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + "B"; }
+  function usd(v) { return "$" + Math.round(v).toLocaleString("en-US"); }
+  function eraOf(fy) { return fy < RECLASS ? "FY2012–2021 definition" : "FY2022–2024 definition"; }
+  function niceStep(max, target) {
+    var raw = max / target, mag = Math.pow(10, Math.floor(Math.log10(raw))), n = raw / mag;
+    return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * mag;
+  }
+  // A bar with a 4px rounded data end and a square end at the baseline.
+  function barPath(x0, x1, y, h, r) {
+    var w = Math.abs(x1 - x0);
+    r = Math.min(r, w, h / 2);
+    if (w < 0.5) return "M" + x0 + "," + y + "h0.5v" + h + "h-0.5Z";
+    if (x1 >= x0) {
+      return "M" + x0 + "," + y + "H" + (x1 - r) + "Q" + x1 + "," + y + " " + x1 + "," + (y + r) +
+        "V" + (y + h - r) + "Q" + x1 + "," + (y + h) + " " + (x1 - r) + "," + (y + h) + "H" + x0 + "Z";
+    }
+    return "M" + x0 + "," + y + "H" + (x1 + r) + "Q" + x1 + "," + y + " " + x1 + "," + (y + r) +
+      "V" + (y + h - r) + "Q" + x1 + "," + (y + h) + " " + (x1 + r) + "," + (y + h) + "H" + x0 + "Z";
+  }
+  function ratioOf(row) {
+    return ui.conduit && row.fiscal_year < RECLASS ? row.debt_incl_conduit_to_gdp_pct : row.debt_to_gdp_pct;
+  }
+  function medianOf(fy) {
+    var m = medians[fy];
+    return ui.conduit && fy < RECLASS ? m.median_incl_conduit_pct : m.median_pct;
+  }
+
+  // ---------- tooltip ----------
+  var tip = $("tip");
+  function showTip(evt, title, rows, note) {
+    tip.replaceChildren(htmlEl("div", "tip-title", title));
+    rows.forEach(function (r) {
+      var row = htmlEl("div", "tip-row");
+      if (r.color) { var k = htmlEl("i", "key"); k.style.background = r.color; row.appendChild(k); }
+      row.appendChild(htmlEl("strong", null, r.value));
+      row.appendChild(htmlEl("span", "lab", r.label));
+      tip.appendChild(row);
+    });
+    if (note) tip.appendChild(htmlEl("div", "tip-note", note));
+    tip.hidden = false;
+    moveTip(evt);
+  }
+  function moveTip(evt) {
+    var x, y;
+    if (evt && evt.clientX != null && evt.type.indexOf("pointer") === 0) { x = evt.clientX; y = evt.clientY; }
+    else {
+      var b = evt.target.getBoundingClientRect ? evt.target.getBoundingClientRect() : { left: 0, top: 0, width: 0 };
+      x = b.left + b.width / 2; y = b.top;
+    }
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    var left = x + 14, top = y + 14;
+    if (left + w > window.innerWidth - 8) left = x - w - 14;
+    if (top + h > window.innerHeight - 8) top = y - h - 14;
+    tip.style.left = Math.max(8, left) + "px";
+    tip.style.top = Math.max(8, top) + "px";
+  }
+  function hideTip() { tip.hidden = true; }
+
+  function table(container, headers, rows) {
+    var t = htmlEl("table"), thead = htmlEl("thead"), tr = htmlEl("tr");
+    headers.forEach(function (h) { tr.appendChild(htmlEl("th", h.num ? "num" : null, h.label)); });
+    thead.appendChild(tr); t.appendChild(thead);
+    var tb = htmlEl("tbody");
+    rows.forEach(function (r) {
+      var row = htmlEl("tr");
+      r.forEach(function (c, i) { row.appendChild(htmlEl("td", headers[i].num ? "num" : null, c)); });
+      tb.appendChild(row);
+    });
+    t.appendChild(tb);
+    container.replaceChildren(t);
+  }
+
+  // ---------- filters ----------
+  function buildFilters() {
+    var fy = $("fy");
+    YEARS.slice().reverse().forEach(function (y) {
+      var o = htmlEl("option", null, "FY" + y); o.value = y; fy.appendChild(o);
+    });
+    fy.value = ui.fy;
+    fy.addEventListener("change", function () { ui.fy = +fy.value; persist(); renderYear(); });
+    $("conduit").checked = ui.conduit;
+    $("conduit").addEventListener("change", function (e) { ui.conduit = e.target.checked; persist(); renderAll(); });
+    $("add-state").addEventListener("change", function (e) {
+      if (e.target.value) toggleCompare(e.target.value);
+      e.target.value = "";
+    });
+  }
+  function toggleCompare(fips) {
+    var i = ui.compare.indexOf(fips);
+    if (i >= 0) { ui.compare.splice(i, 1); delete slotOf[fips]; }
+    else {
+      if (ui.compare.length >= MAX_COMPARE) {
+        var dropped = ui.compare.shift(); delete slotOf[dropped];
+      }
+      var used = ui.compare.map(function (f) { return slotOf[f]; });
+      slotOf[fips] = SLOTS.filter(function (s) { return used.indexOf(s) < 0; })[0];
+      ui.compare.push(fips);
+    }
+    persist();
+    renderAll();
+  }
+  function renderChips() {
+    var chips = $("chips");
+    chips.replaceChildren();
+    ui.compare.forEach(function (f) {
+      var c = htmlEl("span", "chip");
+      var k = htmlEl("i", "key"); k.style.background = cssVar(slotOf[f]); c.appendChild(k);
+      c.appendChild(htmlEl("span", null, byState[f].name));
+      var b = htmlEl("button", null, "×");
+      b.type = "button";
+      b.setAttribute("aria-label", "Remove " + byState[f].name);
+      b.addEventListener("click", function () { toggleCompare(f); });
+      c.appendChild(b);
+      chips.appendChild(c);
+    });
+    var add = $("add-state");
+    add.replaceChildren();
+    var first = htmlEl("option", null, ui.compare.length >= MAX_COMPARE ? "Replace oldest…" : "Add a state…");
+    first.value = ""; add.appendChild(first);
+    stateList.forEach(function (s) {
+      if (ui.compare.indexOf(s.fips) >= 0) return;
+      var o = htmlEl("option", null, s.name); o.value = s.fips; add.appendChild(o);
+    });
+    $("era").textContent = eraOf(ui.fy);
+  }
+
+  // ---------- tiles ----------
+  function renderTiles() {
+    var fy = ui.fy;
+    var rows = stateList.filter(function (s) { return !s.is_dc; }).map(function (s) { return s.years[fy]; });
+    rows.sort(function (a, b) { return ratioOf(b) - ratioOf(a); });
+    var hi = rows[0], lo = rows[rows.length - 1];
+    var eraStart = fy < RECLASS ? YEARS[0] : RECLASS;
+    var tiles = [
+      { label: "Median state", value: pct(medianOf(fy)), sub: "50 states, FY" + fy },
+      { label: "Highest", value: pct(ratioOf(hi)), sub: hi.state_name },
+      { label: "Lowest", value: pct(ratioOf(lo)), sub: lo.state_name }
+    ];
+    var host = $("tiles");
+    host.replaceChildren();
+    tiles.forEach(function (t) {
+      var d = htmlEl("div", "tile");
+      d.appendChild(htmlEl("div", "tile-label", t.label));
+      d.appendChild(htmlEl("div", "tile-value", t.value));
+      d.appendChild(htmlEl("div", "tile-sub", t.sub));
+      host.appendChild(d);
+    });
+    var d = htmlEl("div", "tile");
+    d.appendChild(htmlEl("div", "tile-label", "Median change since FY" + eraStart));
+    if (fy === eraStart) {
+      d.appendChild(htmlEl("div", "tile-value", "—"));
+      d.appendChild(htmlEl("div", "tile-sub", "First year of this definition"));
+    } else {
+      var ch = medianOf(fy) - medianOf(eraStart);
+      var v = htmlEl("div", "tile-value " + (ch < 0 ? "delta-good" : ch > 0 ? "delta-bad" : ""),
+        (ch < 0 ? "▼ " : ch > 0 ? "▲ " : "") + pp(ch));
+      d.appendChild(v);
+      d.appendChild(htmlEl("div", "tile-sub", ch < 0 ? "Lower burden than FY" + eraStart : "Higher burden than FY" + eraStart));
+    }
+    host.appendChild(d);
+  }
+
+  // ---------- ranking ----------
+  function renderRanking() {
+    var host = $("ranking"), fy = ui.fy;
+    var rows = stateList.map(function (s) { return s.years[fy]; });
+    rows.sort(function (a, b) { return ratioOf(b) - ratioOf(a); });
+    var W = Math.max(300, host.clientWidth);
+    var labelW = Math.min(150, Math.round(W * 0.36)), valueW = 70;
+    var rowH = 20, barH = 12, top = 22;
+    var H = top + rows.length * rowH + 6;
+    var plotW = W - labelW - valueW;
+    var max = Math.max.apply(null, rows.map(ratioOf));
+    var step = niceStep(max, 4), xMax = Math.ceil(max / step) * step;
+    var x = function (v) { return labelW + (v / xMax) * plotW; };
+    var svg = svgEl("svg", { viewBox: "0 0 " + W + " " + H, role: "img",
+      "aria-label": "Debt to GDP by state, FY" + fy + ", highest first. Full values in the table below." });
+    for (var t = 0; t <= xMax + 1e-9; t += step) {
+      svgEl("line", { x1: x(t), x2: x(t), y1: top - 4, y2: H - 4, stroke: cssVar("--grid"), "stroke-width": 1 }, svg);
+      var tl = svgEl("text", { x: x(t), y: 12, "text-anchor": "middle", "font-size": 11, fill: cssVar("--muted") }, svg);
+      tl.textContent = (Math.round(t * 10) / 10) + "%";
+    }
+    svgEl("line", { x1: x(0), x2: x(0), y1: top - 4, y2: H - 4, stroke: cssVar("--axis"), "stroke-width": 1 }, svg);
+    rows.forEach(function (r, i) {
+      var y = top + i * rowH, v = ratioOf(r);
+      var g = svgEl("g", { class: "row-hit", tabindex: 0, role: "button",
+        "aria-label": r.state_name + ", " + pct(v) + ". Press to " + (ui.compare.indexOf(r.state_fips) >= 0 ? "remove from" : "add to") + " comparison." }, svg);
+      svgEl("rect", { class: "hit", x: 0, y: y, width: W, height: rowH, fill: "transparent" }, g);
+      var name = svgEl("text", { x: labelW - 8, y: y + rowH / 2 + 4, "text-anchor": "end", "font-size": 12,
+        fill: cssVar(ui.compare.indexOf(r.state_fips) >= 0 ? "--ink" : "--ink-2"),
+        "font-weight": ui.compare.indexOf(r.state_fips) >= 0 ? 600 : 400 }, g);
+      name.textContent = r.state_name;
+      var bar = svgEl("path", { class: "bar", d: barPath(x(0), x(v), y + (rowH - barH) / 2, barH, 4),
+        fill: cssVar(r.is_dc ? "--neutral-bar" : "--s1") }, g);
+      var val = svgEl("text", { x: x(v) + 6, y: y + rowH / 2 + 4, "font-size": 12, fill: cssVar("--ink-2"),
+        "font-variant-numeric": "tabular-nums" }, g);
+      val.textContent = v.toFixed(2);
+      if (r.data_check) svgEl("path", { class: "flag-icon", d: "", fill: cssVar("--warn") }, g);
+      function enter(evt) {
+        bar.style.opacity = 0.75;
+        var rowsT = [
+          { value: pct(v), label: "debt to GDP (rank " + (i + 1) + " of " + rows.length + ")" },
+          { value: bn(r.lt_debt_public_k), label: "long-term debt" },
+          { value: bn(r.gdp_millions * 1000), label: "GDP, " + r.economic_year },
+          { value: usd(r.debt_per_capita), label: "per resident" }
+        ];
+        var note = r.is_dc ? "DC combines city, county, state and school functions." : "";
+        if (r.data_check) note = (note ? note + " " : "") + "Check: year-end debt differs from beginning + issued − retired by more than 10%.";
+        showTip(evt, r.state_name + " · FY" + fy, rowsT, note || "Click to " + (ui.compare.indexOf(r.state_fips) >= 0 ? "remove from" : "add to") + " the comparison.");
+      }
+      g.addEventListener("pointerenter", enter);
+      g.addEventListener("pointermove", moveTip);
+      g.addEventListener("focus", enter);
+      g.addEventListener("pointerleave", function () { bar.style.opacity = 1; hideTip(); });
+      g.addEventListener("blur", function () { bar.style.opacity = 1; hideTip(); });
+      g.addEventListener("click", function () { hideTip(); toggleCompare(r.state_fips); });
+      g.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); hideTip(); toggleCompare(r.state_fips); }
+      });
+    });
+    host.replaceChildren(svg);
+    // The flag icon needs measured text, so place it after the svg is in the page.
+    svg.querySelectorAll("g.row-hit").forEach(function (g) {
+      var val = g.querySelectorAll("text")[1], icon = g.querySelector(".flag-icon");
+      if (icon) {
+        var fx = +val.getAttribute("x") + val.getComputedTextLength() + 7, cy = +val.getAttribute("y") - 4;
+        icon.setAttribute("d", "M" + fx + "," + (cy - 5) + "l5,9h-10z");
+      }
+    });
+    $("rank-sub").textContent = "Long-term debt as a share of GDP, FY" + fy + " (" + eraOf(fy) + "). " +
+      (ui.conduit && fy < RECLASS ? "Including conduit debt." : "Public-purpose debt only.");
+    table($("rank-table"),
+      [{ label: "Rank" }, { label: "State" }, { label: "Debt to GDP", num: 1 }, { label: "Debt", num: 1 },
+       { label: "GDP", num: 1 }, { label: "Per resident", num: 1 }, { label: "Check" }],
+      rows.map(function (r, i) {
+        return [String(i + 1), r.state_name, pct(ratioOf(r)), bn(r.lt_debt_public_k), bn(r.gdp_millions * 1000),
+          usd(r.debt_per_capita), r.data_check ? "yes" : ""];
+      }));
+  }
+
+  // ---------- trend ----------
+  function trendSeries() {
+    var s = [{ key: "median", label: "Median state", color: cssVar("--s1"),
+      value: function (fy) { return medianOf(fy); } }];
+    ui.compare.forEach(function (f) {
+      s.push({ key: f, label: byState[f].name, color: cssVar(slotOf[f]),
+        value: function (fy) { return ratioOf(byState[f].years[fy]); } });
+    });
+    return s;
+  }
+  function renderTrend() {
+    var host = $("trend"), series = trendSeries();
+    var legend = $("trend-legend");
+    legend.replaceChildren();
+    series.forEach(function (s) {
+      var sp = htmlEl("span"); var k = htmlEl("i", "key"); k.style.background = s.color;
+      sp.appendChild(k); sp.appendChild(document.createTextNode(s.label)); legend.appendChild(sp);
+    });
+    var W = Math.max(300, host.clientWidth), H = 280;
+    var m = { l: 40, r: W < 520 ? 16 : 112, t: 30, b: 26 };
+    var pw = W - m.l - m.r, ph = H - m.t - m.b;
+    var max = 0;
+    series.forEach(function (s) { YEARS.forEach(function (y) { max = Math.max(max, s.value(y)); }); });
+    var step = niceStep(max, 4), yMax = Math.ceil(max / step) * step;
+    var xi = function (i) { return m.l + (i / (YEARS.length - 1)) * pw; };
+    var yv = function (v) { return m.t + ph - (v / yMax) * ph; };
+    var svg = svgEl("svg", { viewBox: "0 0 " + W + " " + H, role: "img",
+      "aria-label": "Debt to GDP over time for the median state and compared states. Values in the table below." });
+    var selI = YEARS.indexOf(ui.fy), colW = pw / (YEARS.length - 1);
+    svgEl("rect", { x: xi(selI) - colW / 2, y: m.t, width: colW, height: ph, fill: cssVar("--band") }, svg);
+    for (var t = 0; t <= yMax + 1e-9; t += step) {
+      svgEl("line", { x1: m.l, x2: m.l + pw, y1: yv(t), y2: yv(t), stroke: cssVar(t === 0 ? "--axis" : "--grid"), "stroke-width": 1 }, svg);
+      var tl = svgEl("text", { x: m.l - 6, y: yv(t) + 4, "text-anchor": "end", "font-size": 11, fill: cssVar("--muted") }, svg);
+      tl.textContent = (Math.round(t * 10) / 10) + "%";
+    }
+    YEARS.forEach(function (y, i) {
+      if (W < 520 && y % 2 === 1 && y !== RECLASS - 1) return;
+      var tx = svgEl("text", { x: xi(i), y: H - 8, "text-anchor": "middle", "font-size": 11, fill: cssVar("--muted") }, svg);
+      tx.textContent = W < 520 ? "’" + String(y).slice(2) : String(y);
+    });
+    var bi = YEARS.indexOf(RECLASS), bx = (xi(bi - 1) + xi(bi)) / 2;
+    svgEl("line", { x1: bx, x2: bx, y1: m.t - 6, y2: m.t + ph, stroke: cssVar("--axis"), "stroke-width": 1 }, svg);
+    var bl = svgEl("text", { x: bx, y: m.t - 12, "text-anchor": "middle", "font-size": 11, fill: cssVar("--ink-2") }, svg);
+    bl.textContent = "Census redefined debt";
+    var ends = [];
+    series.forEach(function (s) {
+      [[0, bi - 1], [bi, YEARS.length - 1]].forEach(function (seg) {
+        var d = "";
+        for (var i = seg[0]; i <= seg[1]; i++) d += (i === seg[0] ? "M" : "L") + xi(i) + "," + yv(s.value(YEARS[i]));
+        svgEl("path", { d: d, fill: "none", stroke: s.color, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }, svg);
+        var e = seg[1];
+        svgEl("circle", { cx: xi(e), cy: yv(s.value(YEARS[e])), r: 4, fill: s.color, stroke: cssVar("--surface"), "stroke-width": 2 }, svg);
+      });
+      ends.push({ s: s, y: yv(s.value(YEARS[YEARS.length - 1])) });
+    });
+    if (m.r > 60) {
+      ends.sort(function (a, b) { return a.y - b.y; });
+      var ok = ends.every(function (e, i) { return i === 0 || e.y - ends[i - 1].y >= 13; });
+      if (ok) ends.forEach(function (e) {
+        var lt = svgEl("text", { x: xi(YEARS.length - 1) + 9, y: e.y + 4, "font-size": 12, fill: cssVar("--ink-2") }, svg);
+        lt.textContent = e.s.label;
+      });
+    }
+    var cross = svgEl("line", { y1: m.t, y2: m.t + ph, stroke: cssVar("--muted"), "stroke-width": 1, visibility: "hidden" }, svg);
+    var overlay = svgEl("rect", { x: m.l - colW / 2, y: m.t, width: pw + colW, height: ph, fill: "transparent", tabindex: 0,
+      "aria-label": "Trend chart. Use left and right arrow keys to read each year." }, svg);
+    var cur = selI;
+    function showAt(i, evt) {
+      cur = Math.max(0, Math.min(YEARS.length - 1, i));
+      cross.setAttribute("x1", xi(cur)); cross.setAttribute("x2", xi(cur)); cross.setAttribute("visibility", "visible");
+      var fy = YEARS[cur];
+      var rows = series.map(function (s) { return { color: s.color, value: pct(s.value(fy)), label: s.label, v: s.value(fy) }; })
+        .sort(function (a, b) { return b.v - a.v; });
+      var note = fy < RECLASS ? (ui.conduit ? "Pre-2022 definition, including conduit debt" : "Pre-2022 definition") : "Post-2022 definition";
+      showTip(evt, "FY" + fy, rows, note);
+    }
+    overlay.addEventListener("pointermove", function (evt) {
+      var b = svg.getBoundingClientRect(), scale = W / b.width;
+      var px = (evt.clientX - b.left) * scale;
+      showAt(Math.round((px - m.l) / pw * (YEARS.length - 1)), evt);
+    });
+    overlay.addEventListener("pointerleave", function () { cross.setAttribute("visibility", "hidden"); hideTip(); });
+    overlay.addEventListener("focus", function (evt) { showAt(cur, evt); });
+    overlay.addEventListener("blur", function () { cross.setAttribute("visibility", "hidden"); hideTip(); });
+    overlay.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        e.preventDefault(); showAt(cur + (e.key === "ArrowRight" ? 1 : -1), { target: overlay, type: "key" });
+      }
+    });
+    host.replaceChildren(svg);
+    table($("trend-table"),
+      [{ label: "Fiscal year" }].concat(series.map(function (s) { return { label: s.label, num: 1 }; })),
+      YEARS.map(function (y) { return ["FY" + y].concat(series.map(function (s) { return pct(s.value(y)); })); }));
+  }
+
+  // ---------- why did it move ----------
+  function renderWhy() {
+    var host = $("why");
+    if (!ui.compare.length) {
+      host.replaceChildren(htmlEl("p", "empty", "Add a state in the filter row to see what moved its ratio."));
+      $("why-table").replaceChildren();
+      return;
+    }
+    var eras = [[YEARS[0], RECLASS - 1], [RECLASS, YEARS[YEARS.length - 1]]];
+    var blocks = ui.compare.map(function (f) {
+      var s = byState[f];
+      return { s: s, rows: eras.map(function (e) {
+        var a = s.years[e[0]], b = s.years[e[1]];
+        var flagged = YEARS.some(function (y) { return y > e[0] && y <= e[1] && s.years[y].data_check; });
+        return { from: e[0], to: e[1], a: a, b: b, flagged: flagged,
+          debt: 100 * (b.lt_debt_public_k - a.lt_debt_public_k) / a.lt_debt_public_k,
+          gdp: 100 * (b.gdp_millions - a.gdp_millions) / a.gdp_millions };
+      }) };
+    });
+    var lo = 0, hi = 0;
+    blocks.forEach(function (bk) { bk.rows.forEach(function (r) { lo = Math.min(lo, r.debt, r.gdp); hi = Math.max(hi, r.debt, r.gdp); }); });
+    var W = Math.max(300, host.clientWidth);
+    var labelW = W < 460 ? 92 : 128, valueW = 56;
+    var plotW = W - labelW - 2 * valueW;
+    var step = niceStep(Math.max(hi - lo, 1), 4);
+    var dLo = Math.floor(lo / step) * step, dHi = Math.ceil(hi / step) * step;
+    var x = function (v) { return labelW + valueW + ((v - dLo) / (dHi - dLo)) * plotW; };
+    var barH = 10, gap = 3, groupH = 2 * barH + gap + 22, headH = 22, blockGap = 10, top = 18;
+    var H = top + blocks.length * (headH + 2 * groupH + blockGap);
+    var svg = svgEl("svg", { viewBox: "0 0 " + W + " " + H, role: "img",
+      "aria-label": "Debt growth and GDP growth by period for the compared states. Values in the table below." });
+    for (var t = dLo; t <= dHi + 1e-9; t += step) {
+      svgEl("line", { x1: x(t), x2: x(t), y1: top - 4, y2: H - blockGap, stroke: cssVar(Math.abs(t) < 1e-9 ? "--axis" : "--grid"), "stroke-width": 1 }, svg);
+      var tl = svgEl("text", { x: x(t), y: 10, "text-anchor": "middle", "font-size": 11, fill: cssVar("--muted") }, svg);
+      tl.textContent = (t > 0 ? "+" : "") + Math.round(t) + "%";
+    }
+    var y = top;
+    var tableRows = [];
+    blocks.forEach(function (bk) {
+      svgEl("circle", { cx: 5, cy: y + 11, r: 4, fill: cssVar(slotOf[bk.s.fips]) }, svg);
+      var nm = svgEl("text", { x: 14, y: y + 15, "font-size": 13, "font-weight": 600, fill: cssVar("--ink") }, svg);
+      nm.textContent = bk.s.name;
+      y += headH;
+      bk.rows.forEach(function (r) {
+        var lab = svgEl("text", { x: 0, y: y + barH + 4, "font-size": 12, fill: cssVar("--ink-2") }, svg);
+        lab.textContent = "FY" + r.from + "–" + String(r.to).slice(2);
+        [["debt", "--s1", "Debt growth"], ["gdp", "--neutral-bar", "GDP growth"]].forEach(function (spec, j) {
+          var v = r[spec[0]], by = y + j * (barH + gap);
+          var p = svgEl("path", { class: "bar", d: barPath(x(0), x(v), by, barH, 4), fill: cssVar(spec[1]) }, svg);
+          var vt = svgEl("text", { x: v >= 0 ? x(v) + 5 : x(v) - 5, y: by + barH - 1, "font-size": 11,
+            "text-anchor": v >= 0 ? "start" : "end", fill: cssVar("--ink-2") }, svg);
+          vt.textContent = signedPct(v);
+          var hit = svgEl("rect", { x: labelW, y: by - 1, width: W - labelW, height: barH + 2, fill: "transparent" }, svg);
+          function enter(evt) {
+            p.style.opacity = 0.75;
+            showTip(evt, bk.s.name + " · FY" + r.from + "–" + r.to,
+              [{ value: signedPct(r.debt), label: "debt growth" }, { value: signedPct(r.gdp), label: "GDP growth" },
+               { value: pct(ratioOf(r.a)) + " → " + pct(ratioOf(r.b)), label: "debt to GDP" }],
+              r.flagged ? "Check: in this period debt changed without matching borrowing in at least one year." : "");
+          }
+          hit.addEventListener("pointerenter", enter);
+          hit.addEventListener("pointermove", moveTip);
+          hit.addEventListener("pointerleave", function () { p.style.opacity = 1; hideTip(); });
+        });
+        var sum = svgEl("text", { x: 0, y: y + 2 * barH + gap + 15, "font-size": 11.5, fill: cssVar("--muted") }, svg);
+        sum.textContent = "Ratio " + pct(ratioOf(r.a)) + " → " + pct(ratioOf(r.b)) + " (" + pp(ratioOf(r.b) - ratioOf(r.a)) + ")" +
+          (r.flagged ? "  ▲ check" : "");
+        tableRows.push([bk.s.name, "FY" + r.from + "–" + r.to, signedPct(r.debt), signedPct(r.gdp),
+          pct(ratioOf(r.a)), pct(ratioOf(r.b)), pp(ratioOf(r.b) - ratioOf(r.a)), r.flagged ? "yes" : ""]);
+        y += groupH;
+      });
+      y += blockGap;
+    });
+    host.replaceChildren(svg);
+    table($("why-table"),
+      [{ label: "State" }, { label: "Period" }, { label: "Debt growth", num: 1 }, { label: "GDP growth", num: 1 },
+       { label: "Start", num: 1 }, { label: "End", num: 1 }, { label: "Change", num: 1 }, { label: "Check" }],
+      tableRows);
+  }
+
+  // ---------- cities ----------
+  function renderCities() {
+    var host = $("cities"), fy = ui.fy;
+    var rows = D.cities.filter(function (c) { return c.fiscal_year === fy; })
+      .sort(function (a, b) { return b.debt_per_capita - a.debt_per_capita; });
+    var W = Math.max(300, host.clientWidth);
+    var labelW = W < 460 ? 118 : 140, valueW = 68, rowH = 26, barH = 12, top = 20;
+    var H = top + rows.length * rowH + 4, plotW = W - labelW - valueW;
+    var max = rows.length ? rows[0].debt_per_capita : 1;
+    var step = niceStep(max, 4), xMax = Math.ceil(max / step) * step;
+    var x = function (v) { return labelW + (v / xMax) * plotW; };
+    var svg = svgEl("svg", { viewBox: "0 0 " + W + " " + H, role: "img",
+      "aria-label": "City government debt per resident, FY" + fy + ". Values in the table below." });
+    for (var t = 0; t <= xMax + 1e-9; t += step) {
+      svgEl("line", { x1: x(t), x2: x(t), y1: top - 4, y2: H - 2, stroke: cssVar(t === 0 ? "--axis" : "--grid"), "stroke-width": 1 }, svg);
+      var tl = svgEl("text", { x: x(t), y: 11, "text-anchor": "middle", "font-size": 11, fill: cssVar("--muted") }, svg);
+      tl.textContent = "$" + (t >= 1000 ? (t / 1000) + "K" : t);
+    }
+    var notes = $("city-notes");
+    notes.replaceChildren();
+    rows.forEach(function (c, i) {
+      var y = top + i * rowH;
+      var nm = svgEl("text", { x: labelW - 8, y: y + rowH / 2 + 4, "text-anchor": "end", "font-size": 12, fill: cssVar("--ink-2") }, svg);
+      nm.textContent = c.name;
+      var ref = svgEl("tspan", { dx: 2, dy: -5, "font-size": 9, fill: cssVar("--muted") }, nm);
+      ref.textContent = String(i + 1);
+      var p = svgEl("path", { class: "bar", d: barPath(x(0), x(c.debt_per_capita), y + (rowH - barH) / 2, barH, 4), fill: cssVar("--s1") }, svg);
+      var vt = svgEl("text", { x: x(c.debt_per_capita) + 6, y: y + rowH / 2 + 4, "font-size": 12, fill: cssVar("--ink-2") }, svg);
+      vt.textContent = usd(c.debt_per_capita);
+      var hit = svgEl("rect", { x: 0, y: y, width: W, height: rowH, fill: "transparent" }, svg);
+      hit.addEventListener("pointerenter", function (evt) {
+        p.style.opacity = 0.75;
+        var fye = c.fiscal_year_end;
+        showTip(evt, c.name + " · FY" + fy,
+          [{ value: usd(c.debt_per_capita), label: "per resident" }, { value: bn(c.lt_debt_public_k), label: "long-term debt" },
+           { value: c.population.toLocaleString("en-US"), label: "residents (July " + (fy - 1) + ")" }],
+          "Fiscal year ends " + ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][+fye.slice(0, 2) - 1] + " " + (+fye.slice(2)) + ". " + c.note);
+      });
+      hit.addEventListener("pointermove", moveTip);
+      hit.addEventListener("pointerleave", function () { p.style.opacity = 1; hideTip(); });
+      notes.appendChild(htmlEl("li", null, c.name + ": " + c.note));
+    });
+    host.replaceChildren(svg);
+    $("city-sub").textContent = "Long-term debt of the city government per resident, FY" + fy +
+      ". Overlapping school districts and counties are not included, and what each city government contains differs.";
+    table($("city-table"),
+      [{ label: "City" }, { label: "Per resident", num: 1 }, { label: "Debt", num: 1 }, { label: "Population", num: 1 }, { label: "FY ends" }],
+      rows.map(function (c) { return [c.name, usd(c.debt_per_capita), bn(c.lt_debt_public_k), c.population.toLocaleString("en-US"), c.fiscal_year_end]; }));
+  }
+
+  // ---------- static text ----------
+  function renderMeta() {
+    var src = $("sources");
+    D.meta.sources.forEach(function (s) {
+      var li = htmlEl("li"); li.appendChild(htmlEl("span", null, s.name + ". "));
+      li.appendChild(htmlEl("span", "fine", s.detail)); src.appendChild(li);
+    });
+    $("citation").textContent = "Suggested citation: State Debt to GDP dashboard, built " + D.meta.built +
+      " from U.S. Census Bureau state and local government finance data and BEA GDP by state.";
+    var f = $("footer");
+    f.appendChild(document.createTextNode("Data built " + D.meta.built + ". "));
+    if (D.meta.repo_url) {
+      var a = htmlEl("a", null, "Source code, SQL and data checks"); a.href = D.meta.repo_url; f.appendChild(a);
+    } else {
+      f.appendChild(document.createTextNode("Source code, SQL and data checks are in the project repository."));
+    }
+  }
+
+  function renderYear() { renderChips(); renderTiles(); renderRanking(); renderTrend(); renderCities(); }
+  function renderAll() { renderChips(); renderTiles(); renderRanking(); renderTrend(); renderWhy(); renderCities(); }
+
+  buildFilters();
+  renderMeta();
+  renderAll();
+
+  var pending = 0, lastW = 0;
+  function schedule() {
+    if (pending) return;
+    pending = requestAnimationFrame(function () { pending = 0; renderAll(); });
+  }
+  if (window.ResizeObserver) {
+    new ResizeObserver(function (entries) {
+      var w = Math.round(entries[0].contentRect.width);
+      if (w !== lastW) { lastW = w; schedule(); }
+    }).observe(document.querySelector(".grid"));
+  }
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", schedule);
+  new MutationObserver(schedule).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
+})();
+</script>
+</body>
+</html>
