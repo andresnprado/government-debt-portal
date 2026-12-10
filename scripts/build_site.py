@@ -22,6 +22,7 @@ import json
 import re
 import shutil
 import sys
+import webbrowser
 from datetime import date
 from pathlib import Path
 
@@ -121,21 +122,45 @@ def build():
     print(f"Built {len(PAGES)} pages into docs/")
 
 
-def serve(port):
+class PreviewServer(http.server.ThreadingHTTPServer):
+    # Fail if the port is taken. (Python's default lets a second server share
+    # the port on Windows, so two previews would silently run side by side.)
+    allow_reuse_address = False
+
+    def server_bind(self):
+        import socket
+        if hasattr(socket, "SO_EXCLUSIVEADDRUSE"):
+            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+        super().server_bind()
+
+
+def serve(port, open_browser=False):
+    url = f"http://localhost:{port}/"
     handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(DOCS))
-    with http.server.ThreadingHTTPServer(("127.0.0.1", port), handler) as httpd:
-        print(f"Previewing at http://localhost:{port}/  (Ctrl+C to stop)")
+    try:
+        httpd = PreviewServer(("127.0.0.1", port), handler)
+    except OSError:
+        # Port taken: most likely a preview is already running, so just open it.
+        print(f"Port {port} is in use - opening the preview that is already running.")
+        if open_browser:
+            webbrowser.open(url)
+        return
+    with httpd:
+        print(f"Previewing at {url}  (close this window or press Ctrl+C to stop)")
+        if open_browser:
+            webbrowser.open(url)
         httpd.serve_forever()
 
 
 def main():
     parser = argparse.ArgumentParser(description="Build the static website.")
     parser.add_argument("--serve", action="store_true", help="preview the built site locally")
+    parser.add_argument("--open", action="store_true", help="with --serve, open the preview in the browser")
     parser.add_argument("--port", type=int, default=8000)
     args = parser.parse_args()
     build()
     if args.serve:
-        serve(args.port)
+        serve(args.port, args.open)
     return 0
 
 
