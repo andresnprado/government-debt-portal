@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>World: government debt by country | Our Debt Problem</title>
+<meta name="description" content="General government gross debt for about 190 countries, as a share of GDP and in U.S. dollars, from the IMF World Economic Outlook, with projections.">
+<meta property="og:title" content="World: government debt by country | Our Debt Problem">
+<meta property="og:description" content="General government gross debt for about 190 countries, as a share of GDP and in U.S. dollars, from the IMF World Economic Outlook, with projections.">
+<meta property="og:site_name" content="Our Debt Problem">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0b0b'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='monospace' font-size='19' fill='%23f6f6f3'%3E$%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+
+</head>
+<body>
+<a href="#main" class="fine" style="position:absolute;left:-9999px" onfocus="this.style.left='8px'" onblur="this.style.left='-9999px'">Skip to content</a>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href=".././"><span class="brand-mark" aria-hidden="true">$</span>Our Debt Problem</a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="../national/">National Debt</a>
+      <a href="../states/">States & Cities</a>
+      <a href="../world/" aria-current="page">World</a>
+      <a href="../per-person/">Per Person</a>
+      <a href="../ratings/">Ratings</a>
+      <a href="../legislation/">Legislation & Issuance</a>
+      <a href="../case-studies/">Case Studies</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="page">
+  <header class="top">
+    <p class="eyebrow">International</p>
+    <h1>Government Debt Around the World</h1>
+    <p class="lede">How much every country&rsquo;s government owes, measured against the size of its economy and in U.S. dollars.
+      &ldquo;General government&rdquo; combines national, state and local government, so it is the fairest cross-country comparison.</p>
+  </header>
+
+  <div class="filters" role="group" aria-label="Filters">
+    <div class="field">
+      <label class="field-label" for="year">Year</label>
+      <select id="year"></select>
+      <span class="badge" id="year-kind"></span>
+    </div>
+    <div class="field">
+      <span class="field-label" id="metric-label">Measure</span>
+      <div class="seg" role="group" aria-labelledby="metric-label">
+        <button type="button" data-metric="pct" aria-pressed="true">% of GDP</button>
+        <button type="button" data-metric="usd" aria-pressed="false">U.S. dollars</button>
+      </div>
+    </div>
+    <div class="field">
+      <span class="field-label" id="compare-label">Compare</span>
+      <div class="chips" id="chips" aria-labelledby="compare-label"></div>
+      <select id="add-country" aria-label="Add a country to compare"></select>
+    </div>
+  </div>
+
+  <section class="tiles" id="tiles" aria-live="polite"></section>
+
+  <div class="cols-5-7">
+    <section class="card" aria-labelledby="rank-title">
+      <div>
+        <h2 id="rank-title">Highest government debt</h2>
+        <p class="sub" id="rank-sub"></p>
+      </div>
+      <div class="chart" id="rank-chart"></div>
+      <p class="fine">Select a country to add it to the comparison.</p>
+    </section>
+    <div class="stack">
+      <section class="card" aria-labelledby="trend-title">
+        <div>
+          <h2 id="trend-title">Debt to GDP over time</h2>
+          <p class="sub" id="trend-sub"></p>
+        </div>
+        <div class="legend" id="trend-legend"></div>
+        <div class="chart" id="trend-chart"></div>
+        <details><summary>Show table</summary><div class="table-wrap" id="trend-table"></div></details>
+      </section>
+      <section class="card" aria-labelledby="all-title">
+        <div>
+          <h2 id="all-title">All countries</h2>
+          <p class="sub">Select a column heading to sort.</p>
+        </div>
+        <input type="search" id="search" placeholder="Search countries…" aria-label="Search countries">
+        <div class="table-wrap tall" id="all-table"></div>
+      </section>
+    </div>
+  </div>
+
+  <section class="card placeholder" aria-labelledby="next-title">
+    <span class="badge soon">Coming soon</span>
+    <h2 id="next-title">Planned for this page</h2>
+    <ul class="plan">
+      <li>A world map shaded by debt to GDP.</li>
+      <li>Who lends to each country: external debt, and the share held by foreign creditors (World Bank International Debt Statistics).</li>
+      <li>Interest cost and deficits by country (IMF fiscal monitor series), feeding the country score on the Ratings page.</li>
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="src-title">
+    <h2 id="src-title">Sources and notes</h2>
+    <ul class="sources">
+      <li>International Monetary Fund, <a href="https://www.imf.org/external/datamapper/GGXWDG_NGDP@WEO">World Economic Outlook</a>:
+        general government gross debt, percent of GDP (GGXWDG_NGDP), and GDP in current U.S. dollars (NGDPD).</li>
+      <li>Debt in U.S. dollars = debt to GDP &times; GDP in current dollars. Exchange-rate swings move the dollar figure even when the debt does not change.</li>
+      <li>Recent years can be IMF estimates; years from the current year on are IMF projections and are drawn dashed.</li>
+      <li>The U.S. figure here (general government) is higher than the federal debt to GDP on the National Debt page because it adds state and local debt
+        and uses the IMF&rsquo;s definitions.</li>
+    </ul>
+    <p class="fine" id="fetched"></p>
+  </section>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <p><strong>Our Debt Problem</strong> tracks public and private debt in the United States and around the world, using only public data:
+      U.S. Treasury, Census Bureau, Bureau of Economic Analysis, Federal Reserve and the IMF. Sources are listed on every page.</p>
+    <p>Independent and non-partisan. Not investment advice. Site built 2026-12-10.</p>
+  </div>
+</footer>
+<script src="../assets/odp.js"></script>
+<script src="../data/world.js"></script>
+<script src="../assets/pages/world.js"></script>
+</body>
+</html>

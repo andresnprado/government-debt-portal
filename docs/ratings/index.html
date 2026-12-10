@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ratings and scores: credit ratings and debt scorecard | Our Debt Problem</title>
+<meta name="description" content="A credit rating tracker for U.S. states, cities and countries, and a debt scorecard weighted the way rating agencies weigh credit factors. In development.">
+<meta property="og:title" content="Ratings and scores: credit ratings and debt scorecard | Our Debt Problem">
+<meta property="og:description" content="A credit rating tracker for U.S. states, cities and countries, and a debt scorecard weighted the way rating agencies weigh credit factors. In development.">
+<meta property="og:site_name" content="Our Debt Problem">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0b0b'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='monospace' font-size='19' fill='%23f6f6f3'%3E$%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+
+</head>
+<body>
+<a href="#main" class="fine" style="position:absolute;left:-9999px" onfocus="this.style.left='8px'" onblur="this.style.left='-9999px'">Skip to content</a>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href=".././"><span class="brand-mark" aria-hidden="true">$</span>Our Debt Problem</a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="../national/">National Debt</a>
+      <a href="../states/">States & Cities</a>
+      <a href="../world/">World</a>
+      <a href="../per-person/">Per Person</a>
+      <a href="../ratings/" aria-current="page">Ratings</a>
+      <a href="../legislation/">Legislation & Issuance</a>
+      <a href="../case-studies/">Case Studies</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="page">
+  <header class="top">
+    <p class="eyebrow">Ratings &amp; scores</p>
+    <h1>Ratings Tracker and Debt Scorecard</h1>
+    <p class="lede">Two tools in one place: a tracker of the credit ratings that Moody&rsquo;s, S&amp;P and Fitch assign to states, cities and countries,
+      and our own transparent debt score, built from public data and weighted the way rating agencies weigh credit factors.</p>
+  </header>
+
+  <section class="card placeholder" aria-labelledby="agency-title">
+    <span class="badge soon">In development</span>
+    <h2 id="agency-title">Agency rating tracker</h2>
+    <p class="prose">Agency ratings are the companies&rsquo; licensed data, so they can&rsquo;t simply be downloaded and republished in bulk.
+      The table below has a column ready for each agency. It stays empty until one of these routes is chosen:</p>
+    <ul class="plan">
+      <li><strong>Curate from public announcements:</strong> agencies publish rating actions in press releases. Logging each state&rsquo;s general obligation
+        rating by hand, with date and source link, is legal and practical for about 50 states and a few dozen cities.</li>
+      <li><strong>License a data feed</strong> from an agency or a data vendor, for automatic updates and full coverage.</li>
+      <li>Then: rating history, upgrade and downgrade alerts, and the gap between agency ratings and our score.</li>
+    </ul>
+  </section>
+
+  <div class="filters" role="group" aria-label="Filters">
+    <div class="field">
+      <span class="field-label" id="level-label">Show</span>
+      <div class="seg" role="group" aria-labelledby="level-label">
+        <button type="button" data-level="states" aria-pressed="true">States</button>
+        <button type="button" data-level="cities" aria-pressed="false">Cities</button>
+        <button type="button" data-level="countries" aria-pressed="false">Countries</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="card" aria-labelledby="table-title">
+    <span class="badge proto">Prototype score</span>
+    <div>
+      <h2 id="table-title">Ratings and leverage score</h2>
+      <p class="sub" id="table-sub"></p>
+    </div>
+    <div class="table-wrap tall" id="ratings-table"></div>
+    <p class="fine" id="table-note"></p>
+  </section>
+
+  <section class="card" aria-labelledby="method-title">
+    <span class="badge soon">Scorecard in design</span>
+    <div>
+      <h2 id="method-title">How the full scorecard will work</h2>
+      <p class="sub">Rating agencies publish their methodologies. Each scores a handful of broad factors and combines them with fixed weights.
+        Our scorecard will follow the same structure, using only public data, with every weight and input shown.</p>
+    </div>
+    <div class="table-wrap" style="max-height:none">
+      <table>
+        <thead><tr><th>Factor</th><th>What it measures</th><th>Example inputs</th><th>Weight</th><th>Data status</th></tr></thead>
+        <tbody>
+          <tr><td>Economy</td><td>Size, wealth and growth of the tax base</td><td>GDP per person, income, population growth</td><td class="muted">TBD</td><td>Available (BEA, Census)</td></tr>
+          <tr><td>Finances</td><td>Whether revenue covers spending; reserves</td><td>Operating balance, rainy-day funds, revenue volatility</td><td class="muted">TBD</td><td>Partly available (Census finance data)</td></tr>
+          <tr><td>Leverage</td><td>Debt and long-term liabilities against resources</td><td>Debt to GDP, debt per person, pensions, retiree health</td><td class="muted">TBD</td><td><strong>Debt in use now</strong>; pensions planned</td></tr>
+          <tr><td>Governance</td><td>Budget practices and institutional strength</td><td>On-time budgets, balanced-budget rules, disclosure</td><td class="muted">TBD</td><td>Needs research and curation</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fine">Weights will be set once you confirm the approach, so that each entity type (state, city, country) can use its own factor mix.</p>
+  </section>
+
+  <section class="card" aria-labelledby="src-title">
+    <h2 id="src-title">Sources and notes</h2>
+    <ul class="sources">
+      <li>Leverage scores use the same data as the States &amp; Cities page: U.S. Census Bureau long-term debt (item 49U), BEA state GDP and Census population.</li>
+      <li>The leverage score is a quintile rank within the group: 1 = the fifth with the least debt, 5 = the fifth with the most. It is not a credit rating.</li>
+    </ul>
+  </section>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <p><strong>Our Debt Problem</strong> tracks public and private debt in the United States and around the world, using only public data:
+      U.S. Treasury, Census Bureau, Bureau of Economic Analysis, Federal Reserve and the IMF. Sources are listed on every page.</p>
+    <p>Independent and non-partisan. Not investment advice. Site built 2026-12-10.</p>
+  </div>
+</footer>
+<script src="../assets/odp.js"></script>
+<script src="../data/dashboard-data.js"></script>
+<script src="../assets/pages/ratings.js"></script>
+</body>
+</html>

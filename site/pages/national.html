@@ -1,0 +1,119 @@
+<!--{"title": "National Debt: what the U.S. owes, spends and who holds it", "description": "U.S. federal debt to the penny, debt by fiscal year, federal spending by function, foreign holders of Treasury securities and the interest rate the Treasury pays, from U.S. Treasury data.", "scripts": ["data/national.js", "assets/pages/national.js"]}-->
+<div class="page">
+  <header class="top">
+    <p class="eyebrow">Federal government</p>
+    <h1>National Debt</h1>
+    <p class="lede">What the U.S. federal government owes, what it spends money on, who lends it the money, and what that borrowing costs.
+      All figures come from the U.S. Treasury and are refreshed whenever the site is rebuilt.</p>
+  </header>
+
+  <section class="card" aria-labelledby="penny-title">
+    <span class="badge live">Live data</span>
+    <div class="hero-number">
+      <h2 id="penny-title" class="tile-label" style="font-weight:500">Total public debt outstanding</h2>
+      <div class="value" id="penny-total"></div>
+      <div class="caption" id="penny-caption"></div>
+    </div>
+    <div class="tiles" id="penny-tiles"></div>
+  </section>
+
+  <section class="card" aria-labelledby="hist-title">
+    <div>
+      <h2 id="hist-title">Debt outstanding at fiscal year-end</h2>
+      <p class="sub">Total public debt on September 30 of each fiscal year, in current dollars (not adjusted for inflation).</p>
+    </div>
+    <div class="chart" id="hist-chart"></div>
+    <details><summary>Show table</summary><div class="table-wrap" id="hist-table"></div></details>
+  </section>
+
+  <h2 class="section-title" id="budget-title"></h2>
+  <div class="tiles" id="budget-tiles"></div>
+  <div class="cols-5-7">
+    <section class="card" aria-labelledby="receipts-title">
+      <div>
+        <h2 id="receipts-title">Where the money came from</h2>
+        <p class="sub" id="receipts-sub"></p>
+      </div>
+      <div class="chart" id="receipts-chart"></div>
+      <details><summary>Show table</summary><div class="table-wrap" id="receipts-table"></div></details>
+    </section>
+    <section class="card" aria-labelledby="outlays-title">
+      <div>
+        <h2 id="outlays-title">What the money was spent on</h2>
+        <p class="sub" id="outlays-sub"></p>
+      </div>
+      <div class="chart" id="outlays-chart"></div>
+      <p class="fine" id="outlays-note"></p>
+      <details><summary>Show table</summary><div class="table-wrap" id="outlays-table"></div></details>
+    </section>
+  </div>
+
+  <h2 class="section-title">Who holds the debt</h2>
+  <div class="tiles" id="holder-tiles"></div>
+  <section class="card" aria-labelledby="holders-title">
+    <div>
+      <h2 id="holders-title">Largest foreign holders of U.S. Treasury securities</h2>
+      <p class="sub" id="holders-sub"></p>
+    </div>
+    <div class="chart" id="holders-chart"></div>
+    <p class="fine">Holdings are recorded by where securities are held in custody, not who ultimately owns them. Financial centers such as
+      Belgium, Luxembourg, the Cayman Islands and the United Kingdom hold Treasuries for investors from many countries.</p>
+    <details><summary>Show table</summary><div class="table-wrap" id="holders-table"></div></details>
+  </section>
+
+  <section class="card placeholder" aria-labelledby="domestic-title">
+    <span class="badge soon">Coming soon</span>
+    <h2 id="domestic-title">Domestic holders: the Federal Reserve, banks, funds and households</h2>
+    <ul class="plan">
+      <li>Split the debt held by the public into the Federal Reserve, banks, mutual funds, pensions, insurers, state and local governments and individuals.</li>
+      <li>Sources: Treasury Bulletin table OFS-2 and the Federal Reserve&rsquo;s Financial Accounts (Z.1). Both are quarterly and need table parsing, so they are planned for round two.</li>
+    </ul>
+  </section>
+
+  <h2 class="section-title">What the borrowing costs</h2>
+  <div class="cols-5-7">
+    <section class="card" aria-labelledby="rates-title">
+      <div>
+        <h2 id="rates-title">Average interest rate by security</h2>
+        <p class="sub" id="rates-sub"></p>
+      </div>
+      <div class="table-wrap wrap" id="rates-table" style="max-height:none"></div>
+    </section>
+    <section class="card" aria-labelledby="rate-hist-title">
+      <div>
+        <h2 id="rate-hist-title">Average interest rate on marketable debt</h2>
+        <p class="sub">The average rate the Treasury pays across all outstanding bills, notes and bonds, month-end, 2001 to today.
+          It moves slowly because older debt is refinanced at new rates only as it matures.</p>
+      </div>
+      <div class="chart" id="rate-chart"></div>
+      <details><summary>Show table</summary><div class="table-wrap" id="rate-table"></div></details>
+    </section>
+  </div>
+
+  <section class="card placeholder" aria-labelledby="default-title">
+    <span class="badge soon">Coming soon</span>
+    <h2 id="default-title">Default scenario: a tiered approach</h2>
+    <p class="prose">An interactive model of what a tiered, prioritized payment approach would look like if the Treasury could not pay every bill on time:
+      which obligations are paid first, which are delayed, and for how long the cash would last.</p>
+    <ul class="plan">
+      <li>Tiers you define: for example interest to bondholders, then Social Security and Medicare, then defense, then everything else.</li>
+      <li>Driven by the Daily Treasury Statement (cash balance, daily receipts and withdrawals by category), which is public.</li>
+      <li>Waiting on your design notes for the tiers and scenarios before it is built.</li>
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="src-title">
+    <h2 id="src-title">Sources and notes</h2>
+    <ul class="sources">
+      <li>U.S. Treasury, Fiscal Data: <a href="https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/">Debt to the Penny</a>,
+        <a href="https://fiscaldata.treasury.gov/datasets/historical-debt-outstanding/">Historical Debt Outstanding</a>,
+        <a href="https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/">Monthly Treasury Statement</a> (table 9, receipts and outlays by function),
+        <a href="https://fiscaldata.treasury.gov/datasets/average-interest-rates-treasury-securities/">Average Interest Rates on Treasury Securities</a>.</li>
+      <li>U.S. Treasury, <a href="https://ticdata.treasury.gov/resource-center/data-chart-center/tic/Documents/slt_table5.txt">Treasury International Capital (TIC), Major Foreign Holders of Treasury Securities</a>.</li>
+      <li>Federal Reserve Bank of St. Louis (FRED): federal debt as a percent of GDP (GFDEGDQ188S); U.S. population (POPTHM).</li>
+      <li><strong>Debt held by the public</strong> is owed to investors outside the federal government. <strong>Intragovernmental holdings</strong> are owed
+        to federal trust funds such as Social Security&rsquo;s.</li>
+    </ul>
+    <p class="fine" id="fetched"></p>
+  </section>
+</div>

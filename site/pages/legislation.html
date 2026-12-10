@@ -1,0 +1,68 @@
+<!--{"title": "Legislation and issuance: new borrowing and what laws do to the debt", "description": "Recent U.S. Treasury auctions, the borrowing they add, and a planned tracker of how legislation changes the debt.", "scripts": ["data/issuance.js", "assets/pages/legislation.js"]}-->
+<div class="page">
+  <header class="top">
+    <p class="eyebrow">Legislation &amp; issuance</p>
+    <h1>Legislation and Debt Issuance</h1>
+    <p class="lede">Debt grows in two steps: laws set what the government spends and collects, and the Treasury borrows the difference by selling securities at auction.
+      This page tracks both.</p>
+  </header>
+
+  <h2 class="section-title">Treasury auctions</h2>
+  <div class="tiles" id="tiles"></div>
+  <div class="cols-5-7">
+    <section class="card" aria-labelledby="mix-title">
+      <span class="badge live">Live data</span>
+      <div>
+        <h2 id="mix-title">Amount sold by security type</h2>
+        <p class="sub" id="mix-sub"></p>
+      </div>
+      <div class="chart" id="mix-chart"></div>
+      <p class="fine">Gross amounts. Most bills repay bills that are maturing, so the money raised at auction is much larger than the increase in the debt.</p>
+    </section>
+    <section class="card" aria-labelledby="list-title">
+      <div>
+        <h2 id="list-title">Recent auctions</h2>
+        <p class="sub">Select a column heading to sort. Rate is the high yield (notes, bonds) or investment rate (bills) at auction. Bid-to-cover is how many dollars were bid for each dollar sold.</p>
+      </div>
+      <div class="field">
+        <label class="field-label" for="type">Type</label>
+        <select id="type"></select>
+      </div>
+      <div class="table-wrap tall" id="list-table"></div>
+    </section>
+  </div>
+
+  <h2 class="section-title">Legislation</h2>
+  <section class="card placeholder" aria-labelledby="leg-title">
+    <span class="badge soon">In development</span>
+    <h2 id="leg-title">Legislation impact tracker</h2>
+    <p class="prose">A list of major federal laws and bills with their official estimated effect on deficits and debt, so you can see which
+      decisions added to the debt and which reduced it.</p>
+    <ul class="plan">
+      <li><strong>Impact numbers:</strong> Congressional Budget Office (CBO) cost estimates, which score each bill&rsquo;s 10-year effect on deficits.
+        CBO has no bulk feed, so each bill is entered by hand with a source link.</li>
+      <li><strong>Bill status:</strong> Congress.gov API (free, needs an API key) for sponsor, stage and votes.</li>
+      <li><strong>Views:</strong> timeline of enacted laws against the debt line; bills currently moving; total effect by topic (taxes, defense, health and so on).</li>
+      <li>Later: state legislation and bond referendums.</li>
+    </ul>
+  </section>
+
+  <section class="card placeholder" aria-labelledby="muni-title">
+    <span class="badge soon">In development</span>
+    <h2 id="muni-title">State and city bond issuance</h2>
+    <ul class="plan">
+      <li>New municipal bond sales by states and cities: size, purpose, and whether the debt is backed by taxes or by project revenue.</li>
+      <li>The official record is the MSRB&rsquo;s EMMA system, which has no free bulk download. Options: a licensed feed, or a smaller hand-curated list
+        of large deals for the states and cities on this site.</li>
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="src-title">
+    <h2 id="src-title">Sources and notes</h2>
+    <ul class="sources">
+      <li>U.S. Treasury, Fiscal Data: <a href="https://fiscaldata.treasury.gov/datasets/treasury-securities-auctions-data/">Treasury Securities Auctions Data</a>.
+        The dataset is published with a lag of a few weeks.</li>
+    </ul>
+    <p class="fine" id="fetched"></p>
+  </section>
+</div>

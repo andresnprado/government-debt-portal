@@ -1,0 +1,96 @@
+<!--{"title": "Debt per person: your share of public and household debt", "description": "Federal, state and household debt per person in the United States, and the interest rates on credit cards, car loans, mortgages and Treasury debt.", "scripts": ["data/national.js", "data/personal.js", "data/dashboard-data.js", "assets/pages/per-person.js"]}-->
+<div class="page">
+  <header class="top">
+    <p class="eyebrow">Personal</p>
+    <h1>Debt Per Person</h1>
+    <p class="lede">Big totals are hard to picture. Here is the same debt divided by the number of people who share it:
+      the federal government&rsquo;s, your state government&rsquo;s, and what U.S. households owe on their own homes, cards and loans.</p>
+  </header>
+
+  <div class="filters" role="group" aria-label="Filters">
+    <div class="field">
+      <label class="field-label" for="state">Your state</label>
+      <select id="state"></select>
+    </div>
+  </div>
+
+  <section class="card" aria-labelledby="stack-title">
+    <span class="badge live">Live data</span>
+    <div>
+      <h2 id="stack-title">Your share of the debt</h2>
+      <p class="sub" id="stack-sub"></p>
+    </div>
+    <div class="tiles" id="stack-tiles"></div>
+    <div class="chart" id="stack-chart"></div>
+    <p class="fine">Each layer is divided by everyone, including children. Household debt is the national average: most people owe much less or much more.
+      State figures cover the state government only, not cities, counties or school districts.</p>
+  </section>
+
+  <div class="cols">
+    <section class="card" aria-labelledby="hh-title">
+      <div>
+        <h2 id="hh-title">What households owe, per person</h2>
+        <p class="sub" id="hh-sub"></p>
+      </div>
+      <div class="chart" id="hh-chart"></div>
+      <details><summary>Show table</summary><div class="table-wrap" id="hh-table"></div></details>
+    </section>
+    <section class="card" aria-labelledby="rates-title">
+      <div>
+        <h2 id="rates-title">What that debt costs: interest rates today</h2>
+        <p class="sub">Latest published rate for each kind of borrowing.</p>
+      </div>
+      <div class="table-wrap" id="rates-table" style="max-height:none"></div>
+      <div class="tiles three" id="interest-tiles" style="grid-template-columns: repeat(2, minmax(0, 1fr))"></div>
+      <p class="fine">Illustrative: interest per person if the balance were charged the rate shown for a year. Credit card balances use the average rate on all accounts.
+        Federal interest uses the Treasury&rsquo;s average rate on all its interest-bearing debt. Mortgage and car-loan rates shown are for new loans,
+        so they are not applied to balances taken out at older rates.</p>
+    </section>
+  </div>
+
+  <div class="cols">
+    <section class="card" aria-labelledby="trend-title">
+      <div>
+        <h2 id="trend-title">Federal and household debt per person over time</h2>
+        <p class="sub">Dollars per U.S. resident, not adjusted for inflation. Federal debt at each fiscal year-end; household debt quarterly.</p>
+      </div>
+      <div class="legend" id="trend-legend"></div>
+      <div class="chart" id="trend-chart"></div>
+      <details><summary>Show table</summary><div class="table-wrap" id="trend-table"></div></details>
+    </section>
+    <section class="card" aria-labelledby="rate-hist-title">
+      <div>
+        <h2 id="rate-hist-title">Borrowing rates over time</h2>
+        <p class="sub">Credit card rate on all accounts and 48-month new-car loans (commercial banks); 30-year fixed mortgage rate for new loans (Freddie Mac).</p>
+      </div>
+      <div class="legend" id="rate-legend"></div>
+      <div class="chart" id="rate-chart"></div>
+      <details><summary>Show table</summary><div class="table-wrap" id="rate-table"></div></details>
+    </section>
+  </div>
+
+  <section class="card placeholder" aria-labelledby="next-title">
+    <span class="badge soon">Coming soon</span>
+    <h2 id="next-title">Planned for this page</h2>
+    <ul class="plan">
+      <li><strong>Personal debt calculator:</strong> enter your own balances and rates to compare yourself with the national average and see your yearly interest cost.</li>
+      <li><strong>Student and auto loans shown separately.</strong> The Federal Reserve series that split them out stopped updating in late 2024, so they are grouped
+        here as &ldquo;auto, student and other loans&rdquo;. The New York Fed&rsquo;s quarterly Household Debt and Credit report has the split and is the planned source.</li>
+      <li>Your city&rsquo;s and county&rsquo;s debt per resident, once local government data is extended beyond the five largest cities.</li>
+      <li>Average rates on existing (not new) mortgages and student loans.</li>
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="src-title">
+    <h2 id="src-title">Sources and notes</h2>
+    <ul class="sources">
+      <li>Federal debt: U.S. Treasury, Debt to the Penny and Historical Debt Outstanding. Average rate: Treasury, Average Interest Rates on Treasury Securities.</li>
+      <li>State government debt per resident: U.S. Census Bureau finance data (long-term debt, item 49U) and population estimates, as on the States &amp; Cities page.</li>
+      <li>Household debt: Federal Reserve Financial Accounts (Z.1) via FRED: households and nonprofits, debt securities and loans (CMDEBT); home mortgages (HHMSDODNS).
+        Consumer credit: Federal Reserve G.19 via FRED: revolving (REVOLSL), nonrevolving (NONREVSL).</li>
+      <li>Rates via FRED: credit card plans, all accounts (TERMCBCCALLNS); 48-month new car loans (TERMCBAUTO48NS); Freddie Mac 30-year fixed mortgage (MORTGAGE30US).</li>
+      <li>Population: Census Bureau monthly estimates (POPTHM). Households: Census Current Population Survey (TTLHH).</li>
+    </ul>
+    <p class="fine" id="fetched"></p>
+  </section>
+</div>

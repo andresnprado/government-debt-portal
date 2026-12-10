@@ -125,9 +125,37 @@ Requires Python 3 (standard library only; on Windows the launcher is `py`).
 ```
 py scripts/download_data.py      # ~120 MB of Census and BEA files into data/raw/
 py scripts/load_data.py          # builds data/gov_finance.db and runs every check
-py scripts/build_dashboard.py    # writes the dashboard into docs/
+py scripts/build_dashboard.py    # writes the state & city data into docs/data/ and rebuilds the site
 py scripts/make_readme_charts.py # redraws the charts in this README
 ```
+
+The rest of the website (national, world, per-person and issuance pages) uses
+public APIs and does not need the database:
+
+```
+py scripts/fetch_public_data.py  # U.S. Treasury, TIC, FRED and IMF data into docs/data/
+py scripts/build_site.py         # builds every page into docs/
+py scripts/build_site.py --serve # same, then preview at http://localhost:8000
+```
+
+## The website
+
+`site/` holds the page sources: `layout.html` (shared header, navigation and
+footer), `pages/*.html` (one per section), and `assets/` (shared styles, the
+chart helpers in `odp.js`, and one script per page). The States & Cities page
+is the original dashboard in `dashboard/dashboard.html`. `scripts/build_site.py`
+assembles everything into `docs/`, which is what GitHub Pages serves.
+
+| Section | Folder | Status |
+|---|---|---|
+| Home | `docs/` | Live |
+| National Debt | `docs/national/` | Live; domestic holders and the default-tier scenario are placeholders |
+| States & Cities | `docs/states/` | Live |
+| World | `docs/world/` | Live |
+| Per Person | `docs/per-person/` | Live; personal calculator is a placeholder |
+| Ratings | `docs/ratings/` | Prototype leverage score; agency ratings and full scorecard are placeholders |
+| Legislation & Issuance | `docs/legislation/` | Treasury auctions live; legislation impact and municipal issuance are placeholders |
+| Case Studies | `docs/case-studies/` | Placeholder catalog |
 
 Run any query file:
 
@@ -174,8 +202,8 @@ files. It also works when opened straight from disk.
 
 1. Push this repository to GitHub.
 2. In the repository: **Settings → Pages → Build and deployment → Deploy from a
-   branch**, branch `main`, folder **`/docs`**. The site is live at
-   `https://<your-github-username>.github.io/<this-repo>/` within a minute or two.
+   branch**, branch `main`, folder **`/docs`**. `build_site.py` copies `CNAME`
+   into `docs/`, so the custom domain keeps working. Then tick **Enforce HTTPS**.
 3. Link to that address from your personal website. All links inside the page
    are relative, so it also works if the `docs/` folder is copied to any other
    host.

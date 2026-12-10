@@ -1,0 +1,80 @@
+<!--{"title": "Our Debt Problem: tracking public and private debt", "description": "Track U.S. national, state, city, household and international debt with public data: what is owed, who holds it, what it costs, and how it got there.", "scripts": ["data/national.js", "data/personal.js", "data/world.js", "data/dashboard-data.js", "data/issuance.js", "assets/pages/home.js"]}-->
+<div class="page">
+  <section class="top" aria-labelledby="home-title" style="gap:14px; padding-block: 12px 4px">
+    <p class="eyebrow">The debt, in numbers anyone can check</p>
+    <h1 id="home-title" style="font-size: clamp(30px, 4.6vw, 46px); max-width: 22ch">Who owes what, to whom, and what it costs.</h1>
+    <p class="lede">Our Debt Problem tracks the debt of the federal government, states, cities, households and countries around the world,
+      using only public data, with every source shown.</p>
+  </section>
+
+  <section class="card" aria-labelledby="clock-title">
+    <div class="hero-number">
+      <h2 id="clock-title" class="tile-label" style="font-weight:500">U.S. federal debt</h2>
+      <div class="value" id="debt-total"></div>
+      <div class="caption" id="debt-caption"></div>
+    </div>
+    <div class="tiles" id="home-tiles"></div>
+  </section>
+
+  <h2 class="section-title">Explore</h2>
+  <div class="section-grid" id="sections">
+    <a class="card section-card" href="national/">
+      <span class="badge live">Live</span>
+      <h2>National Debt</h2>
+      <div class="stat" id="s-national"></div>
+      <p class="sub">The federal debt, what it pays for, which countries hold it, and the interest rate it carries.</p>
+      <span class="go">Open National Debt →</span>
+    </a>
+    <a class="card section-card" href="states/">
+      <span class="badge live">Live</span>
+      <h2>States &amp; Cities</h2>
+      <div class="stat" id="s-states"></div>
+      <p class="sub">Every state government&rsquo;s debt against its economy since 2012, and debt per resident for large cities.</p>
+      <span class="go">Open States &amp; Cities →</span>
+    </a>
+    <a class="card section-card" href="world/">
+      <span class="badge live">Live</span>
+      <h2>World</h2>
+      <div class="stat" id="s-world"></div>
+      <p class="sub">Government debt for about 190 countries, with IMF projections, in dollars and as a share of GDP.</p>
+      <span class="go">Open World →</span>
+    </a>
+    <a class="card section-card" href="per-person/">
+      <span class="badge live">Live</span>
+      <h2>Per Person</h2>
+      <div class="stat" id="s-person"></div>
+      <p class="sub">Your share of federal and state debt, what households owe, and the rates on cards, cars and mortgages.</p>
+      <span class="go">Open Per Person →</span>
+    </a>
+    <a class="card section-card" href="ratings/">
+      <span class="badge proto">Prototype</span>
+      <h2>Ratings &amp; Scores</h2>
+      <div class="stat">Leverage score</div>
+      <p class="sub">A tracker for agency credit ratings and a transparent debt scorecard for states, cities and countries.</p>
+      <span class="go">Open Ratings →</span>
+    </a>
+    <a class="card section-card" href="legislation/">
+      <span class="badge proto">Partly live</span>
+      <h2>Legislation &amp; Issuance</h2>
+      <div class="stat" id="s-issuance"></div>
+      <p class="sub">New Treasury borrowing at auction now; the effect of laws on the debt is coming next.</p>
+      <span class="go">Open Legislation &amp; Issuance →</span>
+    </a>
+    <a class="card section-card" href="case-studies/">
+      <span class="badge soon">Coming soon</span>
+      <h2>Case Studies</h2>
+      <div class="stat">12 planned</div>
+      <p class="sub">How cities, states and countries got into debt and out again, and the levers they used.</p>
+      <span class="go">Open Case Studies →</span>
+    </a>
+  </div>
+
+  <section class="card" aria-labelledby="about-title">
+    <h2 id="about-title">How this site works</h2>
+    <div class="prose">
+      <p>Every number comes from a public source: the U.S. Treasury, the Census Bureau, the Bureau of Economic Analysis, the Federal Reserve and the IMF.
+        Scripts download the data, check it, and build these pages, so anyone can reproduce them.</p>
+      <p>Debt is compared fairly: as a share of the economy that supports it, per person, and over time, with breaks in the data called out rather than smoothed over.</p>
+    </div>
+  </section>
+</div>

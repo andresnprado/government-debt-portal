@@ -5,7 +5,7 @@ Usage (run from the project folder, after scripts/load_data.py):
     py scripts/build_dashboard.py --preview PATH   # also write a single-file preview
 
 Writes:
-    docs/index.html                 the dashboard page (template: dashboard/dashboard.html)
+    docs/states/index.html          the dashboard page, via build_site.py (template: dashboard/dashboard.html)
     docs/data/dashboard-data.js     the numbers the page draws, as one JS object
     docs/data/*.csv                 the same numbers for download
     docs/.nojekyll                  tells GitHub Pages to serve files as-is
@@ -171,15 +171,13 @@ def main():
               ["name", "fiscal_year", "era", "fiscal_year_end", "lt_debt_public_k",
                "population", "debt_per_capita", "note"])
 
-    template = TEMPLATE.read_text(encoding="utf-8")
-    head, body = render(template, '<script src="data/dashboard-data.js"></script>', DOWNLOADS_HTML)
-    (DOCS / "index.html").write_text(
-        "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n"
-        "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">\n"
-        f"{head}\n</head>\n<body>\n{body}\n</body>\n</html>\n", encoding="utf-8")
-    print(f"Wrote docs/index.html, docs/data/ ({len(data['states'])} state rows, "
-          f"{len(data['cities'])} city rows)")
+    print(f"Wrote docs/data/ ({len(data['states'])} state rows, {len(data['cities'])} city rows)")
 
+    # The page itself (docs/states/index.html) is built with the rest of the site.
+    import build_site
+    build_site.build()
+
+    template = TEMPLATE.read_text(encoding="utf-8")
     if args.preview:
         head, body = render(template, f"<script>window.DEBT_DATA = {payload};</script>",
                             PREVIEW_DOWNLOADS_HTML)

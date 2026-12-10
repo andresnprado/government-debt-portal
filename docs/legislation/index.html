@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Legislation and issuance: new borrowing and what laws do to the debt | Our Debt Problem</title>
+<meta name="description" content="Recent U.S. Treasury auctions, the borrowing they add, and a planned tracker of how legislation changes the debt.">
+<meta property="og:title" content="Legislation and issuance: new borrowing and what laws do to the debt | Our Debt Problem">
+<meta property="og:description" content="Recent U.S. Treasury auctions, the borrowing they add, and a planned tracker of how legislation changes the debt.">
+<meta property="og:site_name" content="Our Debt Problem">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0b0b'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='monospace' font-size='19' fill='%23f6f6f3'%3E$%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+
+</head>
+<body>
+<a href="#main" class="fine" style="position:absolute;left:-9999px" onfocus="this.style.left='8px'" onblur="this.style.left='-9999px'">Skip to content</a>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href=".././"><span class="brand-mark" aria-hidden="true">$</span>Our Debt Problem</a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="../national/">National Debt</a>
+      <a href="../states/">States & Cities</a>
+      <a href="../world/">World</a>
+      <a href="../per-person/">Per Person</a>
+      <a href="../ratings/">Ratings</a>
+      <a href="../legislation/" aria-current="page">Legislation & Issuance</a>
+      <a href="../case-studies/">Case Studies</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="page">
+  <header class="top">
+    <p class="eyebrow">Legislation &amp; issuance</p>
+    <h1>Legislation and Debt Issuance</h1>
+    <p class="lede">Debt grows in two steps: laws set what the government spends and collects, and the Treasury borrows the difference by selling securities at auction.
+      This page tracks both.</p>
+  </header>
+
+  <h2 class="section-title">Treasury auctions</h2>
+  <div class="tiles" id="tiles"></div>
+  <div class="cols-5-7">
+    <section class="card" aria-labelledby="mix-title">
+      <span class="badge live">Live data</span>
+      <div>
+        <h2 id="mix-title">Amount sold by security type</h2>
+        <p class="sub" id="mix-sub"></p>
+      </div>
+      <div class="chart" id="mix-chart"></div>
+      <p class="fine">Gross amounts. Most bills repay bills that are maturing, so the money raised at auction is much larger than the increase in the debt.</p>
+    </section>
+    <section class="card" aria-labelledby="list-title">
+      <div>
+        <h2 id="list-title">Recent auctions</h2>
+        <p class="sub">Select a column heading to sort. Rate is the high yield (notes, bonds) or investment rate (bills) at auction. Bid-to-cover is how many dollars were bid for each dollar sold.</p>
+      </div>
+      <div class="field">
+        <label class="field-label" for="type">Type</label>
+        <select id="type"></select>
+      </div>
+      <div class="table-wrap tall" id="list-table"></div>
+    </section>
+  </div>
+
+  <h2 class="section-title">Legislation</h2>
+  <section class="card placeholder" aria-labelledby="leg-title">
+    <span class="badge soon">In development</span>
+    <h2 id="leg-title">Legislation impact tracker</h2>
+    <p class="prose">A list of major federal laws and bills with their official estimated effect on deficits and debt, so you can see which
+      decisions added to the debt and which reduced it.</p>
+    <ul class="plan">
+      <li><strong>Impact numbers:</strong> Congressional Budget Office (CBO) cost estimates, which score each bill&rsquo;s 10-year effect on deficits.
+        CBO has no bulk feed, so each bill is entered by hand with a source link.</li>
+      <li><strong>Bill status:</strong> Congress.gov API (free, needs an API key) for sponsor, stage and votes.</li>
+      <li><strong>Views:</strong> timeline of enacted laws against the debt line; bills currently moving; total effect by topic (taxes, defense, health and so on).</li>
+      <li>Later: state legislation and bond referendums.</li>
+    </ul>
+  </section>
+
+  <section class="card placeholder" aria-labelledby="muni-title">
+    <span class="badge soon">In development</span>
+    <h2 id="muni-title">State and city bond issuance</h2>
+    <ul class="plan">
+      <li>New municipal bond sales by states and cities: size, purpose, and whether the debt is backed by taxes or by project revenue.</li>
+      <li>The official record is the MSRB&rsquo;s EMMA system, which has no free bulk download. Options: a licensed feed, or a smaller hand-curated list
+        of large deals for the states and cities on this site.</li>
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="src-title">
+    <h2 id="src-title">Sources and notes</h2>
+    <ul class="sources">
+      <li>U.S. Treasury, Fiscal Data: <a href="https://fiscaldata.treasury.gov/datasets/treasury-securities-auctions-data/">Treasury Securities Auctions Data</a>.
+        The dataset is published with a lag of a few weeks.</li>
+    </ul>
+    <p class="fine" id="fetched"></p>
+  </section>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <p><strong>Our Debt Problem</strong> tracks public and private debt in the United States and around the world, using only public data:
+      U.S. Treasury, Census Bureau, Bureau of Economic Analysis, Federal Reserve and the IMF. Sources are listed on every page.</p>
+    <p>Independent and non-partisan. Not investment advice. Site built 2026-12-10.</p>
+  </div>
+</footer>
+<script src="../assets/odp.js"></script>
+<script src="../data/issuance.js"></script>
+<script src="../assets/pages/legislation.js"></script>
+</body>
+</html>
