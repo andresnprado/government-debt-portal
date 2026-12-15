@@ -30,7 +30,7 @@ TEMPLATE = ROOT / "dashboard" / "dashboard.html"
 DOCS = ROOT / "docs"
 
 # Optional: the GitHub repository URL, shown as a "source code" link.
-REPO_URL = ""
+REPO_URL = "https://github.com/andresnprado/government-debt-portal"
 
 # Census publishes names in capitals; these are the display names.
 CITY_NAMES = {

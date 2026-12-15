@@ -6,7 +6,7 @@ Miami), fiscal years 2012–2024, joined to Census population estimates and BEA
 state GDP. SQL queries turn it into credit metrics, starting with **long-term debt
 as a share of state GDP**, and a static dashboard publishes the results.
 
-**Dashboard:** `https://<your-github-username>.github.io/<this-repo>/` *(set up in two minutes; see [Publishing](#publishing-the-dashboard))*
+**Website:** [ourdebtproblem.com](https://ourdebtproblem.com) (state & city dashboard: [ourdebtproblem.com/states/](https://ourdebtproblem.com/states/))
 
 Every number is built from public source files by scripts in this repository,
 checked against the Census Bureau's own published totals, and pinned by checksum
