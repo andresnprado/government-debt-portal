@@ -1,0 +1,7 @@
+# Raw downloads and the built database are rebuilt by scripts/ (see data/README.md)
+data/raw/
+data/*.db
+data/*.db-*
+# Local archive of the original repo
+*.zip
+__pycache__/
