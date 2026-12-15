@@ -1,0 +1,57 @@
+# Refresh the public data (Treasury, TIC, FRED, IMF) and rebuild the site daily.
+# Commits only when the data changed, then asks GitHub Pages to republish docs/.
+# Run it by hand from the Actions tab with "Run workflow".
+name: Refresh data
+
+on:
+  schedule:
+    - cron: "0 23 * * *"   # daily, 23:00 UTC (6 pm Eastern, after most same-day Treasury releases)
+  workflow_dispatch:
+
+permissions:
+  contents: write   # commit the refreshed data
+  pages: write      # request a Pages rebuild
+
+concurrency:
+  group: refresh-data
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch public data
+        run: python scripts/fetch_public_data.py
+
+      - name: Build site
+        run: python scripts/build_site.py
+
+      - name: Commit if the data changed
+        id: commit
+        run: |
+          if git diff --quiet -- docs/data; then
+            echo "No new data today."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs
+          git commit -m "Refresh public data ($(date -u +%Y-%m-%d))"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      # Pushes made with GITHUB_TOKEN may not start a Pages build on their own,
+      # so request one explicitly.
+      - name: Republish GitHub Pages
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" --silent

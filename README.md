@@ -138,6 +138,11 @@ py scripts/build_site.py         # builds every page into docs/
 py scripts/build_site.py --serve # same, then preview at http://localhost:8000
 ```
 
+A GitHub Action ([`.github/workflows/refresh-data.yml`](.github/workflows/refresh-data.yml))
+runs the first two commands every day at 23:00 UTC, commits `docs/` when the data
+changed, and republishes the site. Run it by hand from the **Actions** tab. Because
+it commits to `main`, run `git pull` before working locally.
+
 ## The website
 
 `site/` holds the page sources: `layout.html` (shared header, navigation and
